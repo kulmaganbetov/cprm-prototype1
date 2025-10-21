@@ -23,27 +23,27 @@ export function Navbar() {
 
   const getNavLinks = () => {
     const commonLinks = [
-      { name: "Dashboard", href: `/${user?.role.toLowerCase()}`, icon: <Home className="h-4 w-4 mr-2" /> },
+      { name: "Панель управления", href: `/${user?.role.toLowerCase()}`, icon: <Home className="h-4 w-4 mr-2" /> },
     ]
 
     const roleSpecificLinks: Record<string, { name: string; href: string; icon: JSX.Element }[]> = {
       admin: [
-        { name: "Displays", href: "/admin/displays", icon: <Settings className="h-4 w-4 mr-2" /> },
-        { name: "Users", href: "/admin/Users", icon: <User className="h-4 w-4 mr-2" /> },
-        { name:"Departments", href: "/admin/departments", icon: <Building className="h-4 w-4 mr-2" /> },
-        { name: "Overview", href: "/admin/overview", icon: <AudioWaveformIcon className="h-4 w-4 mr-2" /> },
+        { name: "Компьютеры", href: "/admin/displays", icon: <Settings className="h-4 w-4 mr-2" /> },
+        { name: "Пользователи", href: "/admin/Users", icon: <User className="h-4 w-4 mr-2" /> },
+        { name:"Отделения", href: "/admin/departments", icon: <Building className="h-4 w-4 mr-2" /> },
+        { name: "Обзор", href: "/admin/overview", icon: <AudioWaveformIcon className="h-4 w-4 mr-2" /> },
       ],
       doctor: [
-        { name: "Patients", href: "/doctor/patients", icon: <User className="h-4 w-4 mr-2" /> },
-        { name: "OT Status", href: "/doctor/ot", icon: <Heart className="h-4 w-4 mr-2" /> },
+        { name: "Пациенты", href: "/doctor/patients", icon: <User className="h-4 w-4 mr-2" /> },
+        { name: "Статус операционной", href: "/doctor/ot", icon: <Heart className="h-4 w-4 mr-2" /> },
       ],
       pharmacist: [
-        { name: "Inventory", href: "/pharmacist/inventory", icon: <Settings className="h-4 w-4 mr-2" /> },
-        { name: "Orders", href: "/pharmacist/orders", icon: <Heart className="h-4 w-4 mr-2" /> },
+        { name: "Инвентарь", href: "/pharmacist/inventory", icon: <Settings className="h-4 w-4 mr-2" /> },
+        { name: "Заказы", href: "/pharmacist/orders", icon: <Heart className="h-4 w-4 mr-2" /> },
       ],
       technician: [
-        { name: "Displays", href: "/technician/displays", icon: <Settings className="h-4 w-4 mr-2" /> },
-        { name: "Blood Bank", href: "/technician/blood-bank", icon: <Heart className="h-4 w-4 mr-2" /> },
+        { name: "Компьютеры", href: "/technician/displays", icon: <Settings className="h-4 w-4 mr-2" /> },
+        { name: "Банк крови", href: "/technician/blood-bank", icon: <Heart className="h-4 w-4 mr-2" /> },
       ],
       nurse: [
         { name: "Token Queues", href: "/nurse/token-queue", icon: <Heart className="h-4 w-4 mr-2" /> },
@@ -76,8 +76,8 @@ export function Navbar() {
               </div>
               <div className="flex items-center">
                 <div>
-                  <h1 className="text-lg font-bold text-gray-900">UDAL</h1>
-                  <p className="text-xs text-gray-500">Wenlock Hospital</p>
+                  <h1 className="text-lg font-bold text-gray-900">ЖД</h1>
+                  <p className="text-xs text-gray-500">Клиника</p>
                 </div>
               </div>
             </Link>

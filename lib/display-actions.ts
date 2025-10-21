@@ -432,15 +432,15 @@ export async function seedDisplaysAction(): Promise<ActionResponse<boolean>> {
         ]
 
         const contentTypes = [
-            "Token Queue",
-            "Department Status",
-            "Emergency Alerts",
-            "Drug Inventory",
-            "Blood Bank",
-            "Mixed Dashboard",
-            "Patient Dashboard",
-            "Staff Dashboard",
-            "Department Token Queue",
+            "Очередь пациентов",
+            "Статус отдела",
+            "Экстренные оповещения",
+            "Инвентарь лекарств",
+            "Банк крови",
+            "Смешанная панель инструментов",
+            "Панель управления пациента",
+            "Панель управления персоналом",
+            "Очередь пациентов",
         ]
 
         const existingDisplays = await prisma.display.count()

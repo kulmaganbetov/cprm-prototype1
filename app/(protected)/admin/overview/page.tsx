@@ -34,32 +34,32 @@ export default function AdminOverviewPage() {
             color: "bg-blue-100 text-blue-800 border-blue-200",
             pages: [
                 {
-                    title: "Admin Dashboard",
-                    description: "Main admin dashboard with system analytics and emergency alerts",
+                    title: "Панель администратора",
+                    description: "Основная панель администратора с системной аналитикой и оповещениями о чрезвычайных ситуациях",
                     path: "/admin",
                     icon: <LayoutDashboard className="h-6 w-6 text-blue-600" />,
-                    badge: "Core",
+                    badge: "Доступ",
                 },
                 {
-                    title: "Display Management",
-                    description: "Manage all hospital display screens",
+                    title: "Управление компьютерами",
+                    description: "Управление всеми компьютерами больницы",
                     path: "/admin/displays",
                     icon: <Monitor className="h-6 w-6 text-purple-600" />,
-                    badge: "Core",
+                    badge: "Доступ",
                 },
                 {
-                    title: "Department Management",
-                    description: "Manage hospital departments",
+                    title: "Управление отделениями",
+                    description: "Управление отделениями больницы",
                     path: "/admin/departments",
                     icon: <Building2 className="h-6 w-6 text-green-600" />,
-                    badge: "Core",
+                    badge: "Доступ",
                 },
                 {
-                    title: "User Management",
-                    description: "Manage staff accounts and permissions",
+                    title: "Управление пользователями",
+                    description: "Управление учетными записями сотрудников",
                     path: "/admin/Users",
                     icon: <UserCog className="h-6 w-6 text-orange-600" />,
-                    badge: "Core",
+                    badge: "Доступ",
                 },
             ]
         },
@@ -68,25 +68,25 @@ export default function AdminOverviewPage() {
             color: "bg-green-100 text-green-800 border-green-200",
             pages: [
                 {
-                    title: "Doctor Dashboard",
-                    description: "Doctor's main dashboard",
+                    title: "Панель управления врача",
+                    description: "Основная панель управления врача",
                     path: "/doctor",
                     icon: <Stethoscope className="h-6 w-6 text-blue-600" />,
-                    badge: "Doctor",
+                    badge: "Врач",
                 },
                 {
-                    title: "Patient Management",
-                    description: "Manage patient records and appointments",
+                    title: "Управление пациентами",
+                    description: "Управление записями пациентов и назначениями",
                     path: "/doctor/patients",
                     icon: <Users className="h-6 w-6 text-green-600" />,
-                    badge: "Doctor",
+                    badge: "Врач",
                 },
                 {
-                    title: "OT Management",
-                    description: "Operating theater scheduling and management",
+                    title: "Управление палатами",
+                    description: "Планирование и управление палатами",
                     path: "/doctor/ot",
                     icon: <Activity className="h-6 w-6 text-red-600" />,
-                    badge: "Doctor",
+                    badge: "Врач",
                 },
             ]
         },
@@ -95,18 +95,18 @@ export default function AdminOverviewPage() {
             color: "bg-yellow-100 text-yellow-800 border-yellow-200",
             pages: [
                 {
-                    title: "Nurse Dashboard",
-                    description: "Nurse's main dashboard",
+                    title: "Панель управления медсестры",
+                    description: "Основная панель управления медсестры",
                     path: "/nurse",
                     icon: <UserCircle className="h-6 w-6 text-blue-600" />,
-                    badge: "Nurse",
+                    badge: "Медсестра",
                 },
                 {
-                    title: "Token Queue Management",
-                    description: "Manage patient queues and appointments",
+                    title: "Управление очередью",
+                    description: "Управление очередями пациентов и назначениями",
                     path: "/nurse/token-queue",
                     icon: <Clock className="h-6 w-6 text-yellow-600" />,
-                    badge: "Nurse",
+                    badge: "Медсестра",
                 },
             ]
         },
@@ -115,25 +115,25 @@ export default function AdminOverviewPage() {
             color: "bg-purple-100 text-purple-800 border-purple-200",
             pages: [
                 {
-                    title: "Pharmacist Dashboard",
-                    description: "Pharmacist's main dashboard",
+                    title: "Панель управления фармацевта",
+                    description: "Основная панель инструментов фармацевта",
                     path: "/pharmacist",
                     icon: <Pill className="h-6 w-6 text-blue-600" />,
-                    badge: "Pharmacist",
+                    badge: "Фармацевт",
                 },
                 {
-                    title: "Drug Inventory",
-                    description: "Manage medication inventory",
+                    title: "Инвентарь препаратов",
+                    description: "Управлять запасами лекарств",
                     path: "/pharmacist/inventory",
                     icon: <Pill className="h-6 w-6 text-green-600" />,
-                    badge: "Pharmacist",
+                    badge: "Фармацевт",
                 },
                 {
-                    title: "Prescription Orders",
-                    description: "Process prescription orders",
+                    title: "Заказы по рецепту",
+                    description: "Обработка заказов по рецептам",
                     path: "/pharmacist/orders",
                     icon: <Syringe className="h-6 w-6 text-orange-600" />,
-                    badge: "Pharmacist",
+                    badge: "Фармацевт",
                 },
             ]
         },
@@ -142,25 +142,25 @@ export default function AdminOverviewPage() {
             color: "bg-orange-100 text-orange-800 border-orange-200",
             pages: [
                 {
-                    title: "Technician Dashboard",
-                    description: "Technician's main dashboard",
+                    title: "Панель управления технического специалиста",
+                    description: "Основная панель инструментов техника",
                     path: "/technician",
                     icon: <Wrench className="h-6 w-6 text-blue-600" />,
-                    badge: "Technician",
+                    badge: "Тех. Специалист",
                 },
                 {
                     title: "Blood Bank Management",
                     description: "Manage blood inventory",
                     path: "/technician/blood-bank",
                     icon: <Droplets className="h-6 w-6 text-red-600" />,
-                    badge: "Technician",
+                    badge: "Тех. Специалист",
                 },
                 {
-                    title: "Display Maintenance",
-                    description: "Maintain hospital displays",
+                    title: "Обслуживание компьютеров",
+                    description: "Обслуживание компьютеров клиники",
                     path: "/technician/displays",
                     icon: <Monitor className="h-6 w-6 text-purple-600" />,
-                    badge: "Technician",
+                    badge: "Тех. Специалист",
                 },
             ]
         },
@@ -169,11 +169,11 @@ export default function AdminOverviewPage() {
             color: "bg-gray-100 text-gray-800 border-gray-200",
             pages: [
                 {
-                    title: "Profile Settings",
-                    description: "Manage your account settings",
+                    title: "Настройки профиля",
+                    description: "Управляйте настройками своей учетной записи",
                     path: "/profile-settings",
                     icon: <Settings className="h-6 w-6 text-gray-600" />,
-                    badge: "User",
+                    badge: "Пользователь",
                 },
             ]
         },
@@ -182,11 +182,11 @@ export default function AdminOverviewPage() {
             color: "bg-teal-100 text-teal-800 border-teal-200",
             pages: [
                 {
-                    title: "Patient Portal",
-                    description: "Public patient portal",
+                    title: "Портал для пациентов",
+                    description: "Публичный портал пациентов",
                     path: "/",
                     icon: <Home className="h-6 w-6 text-blue-600" />,
-                    badge: "Public",
+                    badge: "Общая",
                 },
             ]
         },
@@ -198,8 +198,8 @@ export default function AdminOverviewPage() {
 
             <div className="flex justify-between items-center">
                 <div>
-                    <h1 className="text-3xl font-bold">System Overview</h1>
-                    <p className="text-gray-600">Complete overview of all system pages organized by roles</p>
+                    <h1 className="text-3xl font-bold">Обзор системы</h1>
+                    <p className="text-gray-600">Полный обзор всех страниц системы, организованных по ролям</p>
                 </div>
             </div>
 
@@ -208,10 +208,10 @@ export default function AdminOverviewPage() {
                     <div className="flex justify-between space-x-3 border-b pb-3">
                         <div className={`flex items-center space-x-2 px-3 py-2 rounded-lg border ${roleData.color}`}>
                             {roleData.icon}
-                            <h2 className="text-xl font-semibold">{role} Access</h2>
+                            <h2 className="text-xl font-semibold">{role} доступ</h2>
                         </div>
                         <Badge variant="outline" className="text-sm">
-                            {roleData.pages.length} page{roleData.pages.length !== 1 ? 's' : ''}
+                            {roleData.pages.length} страниц{roleData.pages.length !== 1 ? '' : ''}
                         </Badge>
                     </div>
 
@@ -234,7 +234,7 @@ export default function AdminOverviewPage() {
                                     <div className="flex justify-end">
                                         <Link href={page.path} target="_blank" rel="noopener noreferrer">
                                             <Button variant="outline" size="sm" className="hover:bg-blue-50">
-                                                Visit Page
+                                                Посетите страницу
                                             </Button>
                                         </Link>
                                     </div>

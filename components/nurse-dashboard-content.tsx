@@ -481,10 +481,10 @@ export default function NurseDashboardContent({ initialData }: { initialData: Nu
                                     className="w-full p-2 border border-gray-300 rounded-md"
                                     required
                                 >
-                                    <option value="">Select Gender</option>
-                                    <option value="Male">Male</option>
-                                    <option value="Female">Female</option>
-                                    <option value="Other">Other</option>
+                                    <option value="">Выберите пол</option>
+                                    <option value="Мужчина">Мужчина</option>
+                                    <option value="Женщина">Женщина</option>
+                                    <option value="Другое">Другое</option>
                                 </select>
                             </div>
                             <div className="space-y-2">

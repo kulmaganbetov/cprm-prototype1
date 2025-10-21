@@ -313,35 +313,35 @@ export default function AdminPanel() {
       <main className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-6">
         <Tabs defaultValue="content" className="space-y-6">
           <TabsList className="w-full flex flex-col md:flex-row bg-white">
-            <TabsTrigger value="content">Content Management</TabsTrigger>
-            <TabsTrigger value="analytics">Analytics</TabsTrigger>
-            <TabsTrigger value="emergency">Emergency Alerts</TabsTrigger>
+            <TabsTrigger value="content">Объявление</TabsTrigger>
+            <TabsTrigger value="analytics">Аналитика</TabsTrigger>
+            <TabsTrigger value="emergency">Экстренные оповещения</TabsTrigger>
           </TabsList>
 
           <TabsContent value="content" className="space-y-6">
             <Card>
               <CardHeader>
-                <CardTitle>Content Management</CardTitle>
-                <CardDescription>Manage announcements and educational content</CardDescription>
+                <CardTitle>Управление контентом</CardTitle>
+                <CardDescription>Управление объявлениями и образовательным контентом</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <Dialog open={isAnnouncementDialogOpen} onOpenChange={setIsAnnouncementDialogOpen}>
                   <DialogTrigger asChild>
                     <Button className="w-full">
                       <Plus className="h-4 w-4 mr-2" />
-                      Create New Announcement
+                      Создать новое объявление
                     </Button>
                   </DialogTrigger>
                   <DialogContent className="max-w-xs md:max-w-2xl">
                     <DialogHeader>
-                      <DialogTitle>Create New Announcement</DialogTitle>
+                      <DialogTitle>Создать новое объявление</DialogTitle>
                     </DialogHeader>
                     <form onSubmit={handlePublishAnnouncement} className="space-y-4">
                       <div className="space-y-2">
-                        <Label htmlFor="announcement">Announcement Text</Label>
+                        <Label htmlFor="announcement">Текст</Label>
                         <Textarea
                           id="announcement"
-                          placeholder="Enter announcement text..."
+                          placeholder="Введите текст..."
                           value={newAnnouncement}
                           onChange={(e) => setNewAnnouncement(e.target.value)}
                           onKeyDown={(e) => {
@@ -374,7 +374,7 @@ export default function AdminPanel() {
                           {isPending ? (
                             <>
                               <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                              Publishing...
+                              Публикация...
                             </>
                           ) : (
                             "Publish Announcement"
@@ -389,8 +389,8 @@ export default function AdminPanel() {
 
             <Card>
               <CardHeader>
-                <CardTitle>Active Announcements</CardTitle>
-                <CardDescription>Currently published announcements</CardDescription>
+                <CardTitle>Активные объявления</CardTitle>
+                <CardDescription>Опубликованные на данный момент объявления</CardDescription>
               </CardHeader>
               <CardContent>
                 {announcementsLoading ? (
@@ -408,7 +408,7 @@ export default function AdminPanel() {
                               <p className="text-sm font-medium">{announcement.text}</p>
                             </div>
                             <p className="text-xs text-gray-500">
-                              Created by {announcement.createdBy} on{" "}
+                              Создан {announcement.createdBy} on{" "}
                               {new Date(announcement.createdAt).toLocaleDateString()}
                             </p>
                           </div>
@@ -422,7 +422,7 @@ export default function AdminPanel() {
                                   onClick={() => handleResolveAnnouncement(announcement.id)}
                                   className="border-green-600 text-green-600 hover:bg-green-50"
                                 >
-                                  Resolve <CheckCircle className="h-3 w-3 ml-1" />
+                                  Решать <CheckCircle className="h-3 w-3 ml-1" />
                                 </Button>
                                 <Button
                                   variant="ghost"
@@ -446,7 +446,7 @@ export default function AdminPanel() {
                         </div>
                       ))
                     ) : (
-                      <p className="text-center text-gray-500">No active announcements</p>
+                      <p className="text-center text-gray-500">Нет активных объявлений</p>
                     )}
                   </div>
                 )}
@@ -455,8 +455,8 @@ export default function AdminPanel() {
 
             <Card>
               <CardHeader>
-                <CardTitle>Display Content Types</CardTitle>
-                <CardDescription>Currently displayed content across all screens</CardDescription>
+                <CardTitle>Отображение типов контента</CardTitle>
+                <CardDescription>В настоящее время контент отображается на всех экранах</CardDescription>
               </CardHeader>
               <CardContent>
                 {contentLoading ? (
@@ -468,13 +468,13 @@ export default function AdminPanel() {
                         <div key={item.id} className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
                           <div>
                             <p className="font-medium">{item.title}</p>
-                            <p className="text-sm text-gray-600">Active on {item.activeScreens} screens</p>
+                            <p className="text-sm text-gray-600">Активно на {item.activeScreens} экранах</p>
                           </div>
                           <Badge variant="outline">{item.type}</Badge>
                         </div>
                       ))
                     ) : (
-                      <p className="text-center text-gray-500">No active content found</p>
+                      <p className="text-center text-gray-500">Активный контент не найден</p>
                     )}
                   </div>
                 )}
@@ -486,18 +486,18 @@ export default function AdminPanel() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">Total Displays</CardTitle>
+                  <CardTitle className="text-sm font-medium">Всего показов</CardTitle>
                   <Monitor className="h-4 w-4 text-blue-600" />
                 </CardHeader>
                 <CardContent>
                   <div className="text-2xl font-bold">{analytics?.displays?.total || 0}</div>
-                  <p className="text-xs text-muted-foreground">Across all departments</p>
+                  <p className="text-xs text-muted-foreground">Во всех отделениях</p>
                 </CardContent>
               </Card>
 
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">Online Displays</CardTitle>
+                  <CardTitle className="text-sm font-medium">Онлайн-дисплеи</CardTitle>
                   <Monitor className="h-4 w-4 text-green-600" />
                 </CardHeader>
                 <CardContent>
@@ -507,51 +507,51 @@ export default function AdminPanel() {
 
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">Daily Patients</CardTitle>
+                  <CardTitle className="text-sm font-medium">Пациенты</CardTitle>
                   <Users className="h-4 w-4 text-blue-600" />
                 </CardHeader>
                 <CardContent>
                   <div className="text-2xl font-bold">{analytics?.patients?.daily || 0}</div>
                   <p className="text-xs text-muted-foreground">
                     {analytics?.patients?.change > 0 ? "+" : ""}
-                    {analytics?.patients?.change || 0} from yesterday
+                    {analytics?.patients?.change || 0} со вчерашнего дня
                   </p>
                 </CardContent>
               </Card>
 
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">Emergency Alerts</CardTitle>
+                  <CardTitle className="text-sm font-medium">Экстренные оповещения</CardTitle>
                   <AlertTriangle className="h-4 w-4 text-red-600" />
                 </CardHeader>
                 <CardContent>
                   <div className="text-2xl font-bold">{analytics?.alerts?.weekly || 0}</div>
-                  <p className="text-xs text-muted-foreground">This week</p>
+                  <p className="text-xs text-muted-foreground">в этой неделе</p>
                 </CardContent>
               </Card>
             </div>
 
             <Card>
               <CardHeader>
-                <CardTitle>System Performance</CardTitle>
-                <CardDescription>Real-time monitoring of display network health</CardDescription>
+                <CardTitle>Производительность системы</CardTitle>
+                <CardDescription>Мониторинг состояния дисплейной сети в режиме реального времени</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
                   <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium">Network Connectivity</span>
+                    <span className="text-sm font-medium">Сетевое подключение</span>
                     <span className="text-sm text-green-600">{analytics?.performance?.networkConnectivity || 0}%</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium">Content Sync Rate</span>
+                    <span className="text-sm font-medium">Скорость синхронизации контента</span>
                     <span className="text-sm text-green-600">{analytics?.performance?.contentSyncRate || 0}%</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium">Average Response Time</span>
+                    <span className="text-sm font-medium">Среднее время ответа</span>
                     <span className="text-sm text-blue-600">{analytics?.performance?.responseTime || 0}s</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium">Error Rate</span>
+                    <span className="text-sm font-medium">Частота ошибок</span>
                     <span className="text-sm text-yellow-600">{analytics?.performance?.errorRate || 0}%</span>
                   </div>
                 </div>
@@ -564,14 +564,14 @@ export default function AdminPanel() {
               <CardHeader className="bg-red-50">
                 <CardTitle className="flex items-center text-red-700">
                   <AlertTriangle className="h-5 w-5 mr-2" />
-                  Emergency Alert System
+                  Система экстренного оповещения
                 </CardTitle>
-                <CardDescription>Send critical alerts to all hospital displays immediately</CardDescription>
+                <CardDescription>Немедленно отправлять критические оповещения на все дисплеи больницы</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4 pt-6">
                 <form onSubmit={handleEmergencyAlert} className="space-y-4">
                   <div className="space-y-2">
-                    <Label htmlFor="alert-type">Alert Type</Label>
+                    <Label htmlFor="alert-type">Тип оповещения</Label>
                     <Select
                       value={emergencyAlert.type}
                       onValueChange={(value) => setEmergencyAlert({ ...emergencyAlert, type: value })}
@@ -581,20 +581,18 @@ export default function AdminPanel() {
                         <SelectValue placeholder="Select alert type" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="Code Blue">Code Blue (Medical Emergency)</SelectItem>
-                        <SelectItem value="Code Red">Code Red (Fire)</SelectItem>
-                        <SelectItem value="Code Black">Code Black (Bomb Threat)</SelectItem>
-                        <SelectItem value="Code Orange">Code Orange (External Disaster)</SelectItem>
-                        <SelectItem value="Code Silver">Code Silver (Active Shooter)</SelectItem>
+                        <SelectItem value="Code Blue">Синий (Скорая медицинская помощь)</SelectItem>
+                        <SelectItem value="Code Red">Красный (Пожар)</SelectItem>
+                        <SelectItem value="Code Orange">Оранжевый (Внешняя катастрофа)</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="alert-location">Location</Label>
+                    <Label htmlFor="alert-location">Локация</Label>
                     <Input
                       id="alert-location"
-                      placeholder="Enter location"
+                      placeholder="Введите локацию"
                       value={emergencyAlert.location}
                       onChange={(e) => setEmergencyAlert({ ...emergencyAlert, location: e.target.value })}
                       required
@@ -602,10 +600,10 @@ export default function AdminPanel() {
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="alert-description">Additional Details (Optional)</Label>
+                    <Label htmlFor="alert-description">Дополнительные сведения (необязательно)</Label>
                     <Textarea
                       id="alert-description"
-                      placeholder="Enter additional details..."
+                      placeholder="Дополнительные сведения..."
                       value={emergencyAlert.description}
                       onChange={(e) => setEmergencyAlert({ ...emergencyAlert, description: e.target.value })}
                       onKeyDown={(e) => {
@@ -625,27 +623,27 @@ export default function AdminPanel() {
                     {isPending ? (
                       <>
                         <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                        Sending Alert...
+                        Отправка...
                       </>
                     ) : (
                       <>
                         <AlertTriangle className="h-4 w-4 mr-2" />
-                        Send Emergency Alert
+                        Отправить
                       </>
                     )}
                   </Button>
                 </form>
 
                 <div className="text-sm text-gray-500 text-center">
-                  This will immediately broadcast the alert to all hospital displays and notify relevant staff.
+                  Это немедленно передаст оповещение на все дисплеи больницы и уведомит соответствующий персонал.
                 </div>
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader>
-                <CardTitle>Recent Emergency Alerts</CardTitle>
-                <CardDescription>History of emergency alerts sent in the past 7 days</CardDescription>
+                <CardTitle>Последние оповещения о чрезвычайных ситуациях</CardTitle>
+                <CardDescription>История оповещений о чрезвычайных ситуациях, отправленных за последние 7 дней</CardDescription>
               </CardHeader>
               <CardContent>
                 {emergencyAlertsLoading ? (
@@ -704,7 +702,7 @@ export default function AdminPanel() {
                         </div>
                       ))
                     ) : (
-                      <p className="text-center text-gray-500">No emergency alerts found</p>
+                      <p className="text-center text-gray-500">Экстренных оповещений не обнаружено.</p>
                     )}
                   </div>
                 )}

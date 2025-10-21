@@ -188,11 +188,11 @@ export default function DepartmentsPage() {
 
     const getStatusColor = (status: string) => {
         switch (status) {
-            case "Active":
+            case "Активный":
                 return "bg-green-500 text-white"
-            case "Inactive":
+            case "Неактивный":
                 return "bg-gray-500 text-white"
-            case "Maintenance":
+            case "Обслуживание":
                 return "bg-yellow-500 text-white"
             default:
                 return "bg-gray-500 text-white"
@@ -220,95 +220,95 @@ export default function DepartmentsPage() {
 
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div>
-                    <h1 className="text-3xl font-bold">Department Management</h1>
-                    <p className="text-gray-600">Manage hospital departments and their operations</p>
+                    <h1 className="text-3xl font-bold">Управление отделениями</h1>
+                    <p className="text-gray-600">Управление отделениями больницы и их деятельностью</p>
                 </div>
 
                 <div className="flex flex-col md:flex-row md:items-center md:space-x-2 space-y-2 md:space-y-0">
                     <Button variant="outline" onClick={loadDepartmentsData} disabled={isPending}>
                         <RefreshCw className={`h-4 w-4 mr-2 ${isPending ? "animate-spin" : ""}`} />
-                        Refresh
+                        Обновить
                     </Button>
 
                     <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
                         <DialogTrigger asChild>
                             <Button>
                                 <Plus className="h-4 w-4 mr-2" />
-                                Add Department
+                                Добавить отделение
                             </Button>
                         </DialogTrigger>
 
                         <DialogContent className="max-w-xs md:max-w-2xl max-h-[90vh] overflow-y-auto">
                             <DialogHeader>
-                                <DialogTitle>Create New Department</DialogTitle>
-                                <DialogDescription>Add a new department to the hospital system</DialogDescription>
+                                <DialogTitle>Добавить новое отделение</DialogTitle>
+                                <DialogDescription>Добавить новое отделение в систему больниц</DialogDescription>
                             </DialogHeader>
 
                             <form onSubmit={handleCreateDepartment} className="space-y-4">
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div className="space-y-2">
-                                        <Label htmlFor="name">Department Name *</Label>
-                                        <Input id="name" name="name" placeholder="Enter department name" required />
+                                        <Label htmlFor="name">Имя отделений *</Label>
+                                        <Input id="name" name="name" placeholder=" " required />
                                     </div>
                                 </div>
 
                                 <div className="space-y-2">
-                                    <Label htmlFor="description">Description *</Label>
-                                    <Textarea id="description" name="description" placeholder="Enter department description" required />
+                                    <Label htmlFor="description">Описание *</Label>
+                                    <Textarea id="description" name="description" placeholder="" required />
                                 </div>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div className="space-y-2">
-                                        <Label htmlFor="location">Location *</Label>
-                                        <Input id="location" name="location" placeholder="Enter location" required />
+                                        <Label htmlFor="location">Локация *</Label>
+                                        <Input id="location" name="location" placeholder="" required />
                                     </div>
                                     <div className="space-y-2">
-                                        <Label htmlFor="capacity">Capacity</Label>
-                                        <Input id="capacity" name="capacity" type="number" placeholder="Enter capacity" defaultValue="50" />
+                                        <Label htmlFor="capacity">Вместимость</Label>
+                                        <Input id="capacity" name="capacity" type="number" placeholder="" defaultValue="50" />
                                     </div>
                                 </div>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div className="space-y-2">
-                                        <Label htmlFor="contactNumber">Contact Number</Label>
-                                        <Input id="contactNumber" name="contactNumber" placeholder="Enter contact number" />
+                                        <Label htmlFor="contactNumber">Номер телефона</Label>
+                                        <Input id="contactNumber" name="contactNumber" placeholder="" />
                                     </div>
                                     <div className="space-y-2">
                                         <Label htmlFor="email">Email</Label>
-                                        <Input id="email" name="email" type="email" placeholder="Enter email address" />
+                                        <Input id="email" name="email" type="email" placeholder="" />
                                     </div>
                                 </div>
 
                                 <div className="space-y-2">
-                                    <Label htmlFor="operatingHours">Operating Hours</Label>
+                                    <Label htmlFor="operatingHours">Часы работы</Label>
                                     <Input
                                         id="operatingHours"
                                         name="operatingHours"
-                                        placeholder="e.g., 24/7 or 8:00 AM - 8:00 PM"
+                                        placeholder="e.g., 24/7 or 8:00  - 19:00"
                                         defaultValue="24/7"
                                     />
                                 </div>
 
                                 <div className="space-y-2">
-                                    <Label htmlFor="specializations">Specializations (comma-separated)</Label>
+                                    <Label htmlFor="specializations">Специализации</Label>
                                     <Textarea
                                         id="specializations"
                                         name="specializations"
-                                        placeholder="Enter specializations separated by commas"
+                                        placeholder=""
                                     />
                                 </div>
 
                                 <div className="space-y-2">
-                                    <Label htmlFor="equipment">Equipment (comma-separated)</Label>
-                                    <Textarea id="equipment" name="equipment" placeholder="Enter equipment separated by commas" />
+                                    <Label htmlFor="equipment">Оборудование (необязательно)</Label>
+                                    <Textarea id="equipment" name="equipment" placeholder="" />
                                 </div>
 
                                 <div className="flex justify-end space-x-2">
                                     <Button type="button" variant="outline" onClick={() => setIsCreateDialogOpen(false)}>
-                                        Cancel
+                                        Отмена
                                     </Button>
                                     <Button type="submit" disabled={isPending}>
-                                        {isPending ? "Creating..." : "Create Department"}
+                                        {isPending ? "Создание..." : "Создать отделение"}
                                     </Button>
                                 </div>
                             </form>
@@ -320,45 +320,45 @@ export default function DepartmentsPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">Total Departments</CardTitle>
+                        <CardTitle className="text-sm font-medium">Всего отделений</CardTitle>
                         <Building className="h-4 w-4 text-blue-600" />
                     </CardHeader>
                     <CardContent>
                         <div className="text-2xl font-bold">{stats?.totalDepartments || 0}</div>
-                        <p className="text-xs text-muted-foreground">Hospital departments</p>
+                        <p className="text-xs text-muted-foreground">Отделения больницы</p>
                     </CardContent>
                 </Card>
 
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">Active Departments</CardTitle>
+                        <CardTitle className="text-sm font-medium">Активные отделы</CardTitle>
                         <Building className="h-4 w-4 text-green-600" />
                     </CardHeader>
                     <CardContent>
                         <div className="text-2xl font-bold text-green-600">{stats?.activeDepartments || 0}</div>
-                        <p className="text-xs text-muted-foreground">Currently operational</p>
+                        <p className="text-xs text-muted-foreground">В настоящее время работает</p>
                     </CardContent>
                 </Card>
 
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">Total Capacity</CardTitle>
+                        <CardTitle className="text-sm font-medium">Общая вместимость</CardTitle>
                         <Users className="h-4 w-4 text-blue-600" />
                     </CardHeader>
                     <CardContent>
                         <div className="text-2xl font-bold">{stats?.totalCapacity || 0}</div>
-                        <p className="text-xs text-muted-foreground">Patient capacity</p>
+                        <p className="text-xs text-muted-foreground">Вместимость пациентов</p>
                     </CardContent>
                 </Card>
 
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">Occupancy Rate</CardTitle>
+                        <CardTitle className="text-sm font-medium">Заполняемость</CardTitle>
                         <Users className="h-4 w-4 text-purple-600" />
                     </CardHeader>
                     <CardContent>
                         <div className="text-2xl font-bold text-purple-600">{Math.round(stats?.occupancyRate || 0)}%</div>
-                        <p className="text-xs text-muted-foreground">Current occupancy</p>
+                        <p className="text-xs text-muted-foreground">Текущая занятость</p>
                     </CardContent>
                 </Card>
             </div>
@@ -377,10 +377,10 @@ export default function DepartmentsPage() {
                         <SelectValue placeholder="Filter by status" />
                     </SelectTrigger>
                     <SelectContent>
-                        <SelectItem value="all">All Status</SelectItem>
-                        <SelectItem value="Active">Active</SelectItem>
-                        <SelectItem value="Inactive">Inactive</SelectItem>
-                        <SelectItem value="Maintenance">Maintenance</SelectItem>
+                        <SelectItem value="all">Статус</SelectItem>
+                        <SelectItem value="Активно">Активно</SelectItem>
+                        <SelectItem value="Неактивно">Неактивно</SelectItem>
+                        <SelectItem value="Обслуживание">Обслуживание</SelectItem>
                     </SelectContent>
                 </Select>
             </div>
@@ -429,19 +429,19 @@ export default function DepartmentsPage() {
                                     >
                                         {department.currentOccupancy}/{department.capacity}
                                     </div>
-                                    <p className="text-xs text-gray-600">Occupancy</p>
+                                    <p className="text-xs text-gray-600">Размещение</p>
                                 </div>
                                 <div className="text-center">
                                     <div className="text-lg font-bold text-blue-600">
                                         {Math.round((department.currentOccupancy / department.capacity) * 100)}%
                                     </div>
-                                    <p className="text-xs text-gray-600">Utilization</p>
+                                    <p className="text-xs text-gray-600">Использование</p>
                                 </div>
                             </div>
 
                             {department.specializations.length > 0 && (
                                 <div>
-                                    <p className="text-sm font-medium mb-2">Specializations:</p>
+                                    <p className="text-sm font-medium mb-2">Специализации:</p>
                                     <div className="flex flex-wrap gap-1">
                                         {department.specializations.slice(0, 3).map((spec, index) => (
                                             <Badge key={index} variant="outline" className="text-xs">
@@ -450,7 +450,7 @@ export default function DepartmentsPage() {
                                         ))}
                                         {department.specializations.length > 3 && (
                                             <Badge variant="outline" className="text-xs">
-                                                +{department.specializations.length - 3} more
+                                                +{department.specializations.length - 3} больше
                                             </Badge>
                                         )}
                                     </div>
@@ -467,25 +467,25 @@ export default function DepartmentsPage() {
                                             onClick={() => setSelectedDepartment(department)}
                                         >
                                             <Edit className="h-4 w-4 mr-1" />
-                                            Edit
+                                            Изменить
                                         </Button>
                                     </DialogTrigger>
                                     <DialogContent className="max-w-xs md:max-w-2xl max-h-[90vh] overflow-y-auto">
                                         <DialogHeader>
-                                            <DialogTitle>Edit Department</DialogTitle>
-                                            <DialogDescription>Update department information and settings</DialogDescription>
+                                            <DialogTitle>Редактировать информацию</DialogTitle>
+                                            <DialogDescription>Обновить информацию и настройки отдела</DialogDescription>
                                         </DialogHeader>
                                         {selectedDepartment && (
                                             <form onSubmit={handleUpdateDepartment} className="space-y-4">
                                                 <div className="grid grid-cols-2 gap-4">
                                                     <div className="space-y-2">
-                                                        <Label htmlFor="edit-name">Department Name *</Label>
+                                                        <Label htmlFor="edit-name">Название отделении *</Label>
                                                         <Input id="edit-name" name="name" defaultValue={selectedDepartment.name} required />
                                                     </div>
                                                 </div>
 
                                                 <div className="space-y-2">
-                                                    <Label htmlFor="edit-description">Description *</Label>
+                                                    <Label htmlFor="edit-description">Описание *</Label>
                                                     <Textarea
                                                         id="edit-description"
                                                         name="description"
@@ -496,7 +496,7 @@ export default function DepartmentsPage() {
 
                                                 <div className="grid grid-cols-2 gap-4">
                                                     <div className="space-y-2">
-                                                        <Label htmlFor="edit-location">Location *</Label>
+                                                        <Label htmlFor="edit-location">Локация *</Label>
                                                         <Input
                                                             id="edit-location"
                                                             name="location"
@@ -505,15 +505,15 @@ export default function DepartmentsPage() {
                                                         />
                                                     </div>
                                                     <div className="space-y-2">
-                                                        <Label htmlFor="edit-status">Status</Label>
+                                                        <Label htmlFor="edit-status">Статус</Label>
                                                         <Select name="status" defaultValue={selectedDepartment.status}>
                                                             <SelectTrigger>
                                                                 <SelectValue />
                                                             </SelectTrigger>
                                                             <SelectContent>
-                                                                <SelectItem value="Active">Active</SelectItem>
-                                                                <SelectItem value="Inactive">Inactive</SelectItem>
-                                                                <SelectItem value="Maintenance">Maintenance</SelectItem>
+                                                                <SelectItem value="Активный">Активный</SelectItem>
+                                                                <SelectItem value="Неактивный">Неактивный</SelectItem>
+                                                                <SelectItem value="Обслуживание">Обслуживание</SelectItem>
                                                             </SelectContent>
                                                         </Select>
                                                     </div>
@@ -521,7 +521,7 @@ export default function DepartmentsPage() {
 
                                                 <div className="grid grid-cols-2 gap-4">
                                                     <div className="space-y-2">
-                                                        <Label htmlFor="edit-capacity">Capacity</Label>
+                                                        <Label htmlFor="edit-capacity">Вместимость</Label>
                                                         <Input
                                                             id="edit-capacity"
                                                             name="capacity"
@@ -530,7 +530,7 @@ export default function DepartmentsPage() {
                                                         />
                                                     </div>
                                                     <div className="space-y-2">
-                                                        <Label htmlFor="edit-currentOccupancy">Current Occupancy</Label>
+                                                        <Label htmlFor="edit-currentOccupancy">Текущая вместимость</Label>
                                                         <Input
                                                             id="edit-currentOccupancy"
                                                             name="currentOccupancy"
@@ -542,7 +542,7 @@ export default function DepartmentsPage() {
 
                                                 <div className="grid grid-cols-2 gap-4">
                                                     <div className="space-y-2">
-                                                        <Label htmlFor="edit-contactNumber">Contact Number</Label>
+                                                        <Label htmlFor="edit-contactNumber">Номер телефона</Label>
                                                         <Input
                                                             id="edit-contactNumber"
                                                             name="contactNumber"
@@ -556,7 +556,7 @@ export default function DepartmentsPage() {
                                                 </div>
 
                                                 <div className="space-y-2">
-                                                    <Label htmlFor="edit-operatingHours">Operating Hours</Label>
+                                                    <Label htmlFor="edit-operatingHours">Часы работы</Label>
                                                     <Input
                                                         id="edit-operatingHours"
                                                         name="operatingHours"
@@ -565,7 +565,7 @@ export default function DepartmentsPage() {
                                                 </div>
 
                                                 <div className="space-y-2">
-                                                    <Label htmlFor="edit-specializations">Specializations (comma-separated)</Label>
+                                                    <Label htmlFor="edit-specializations">Специализации</Label>
                                                     <Textarea
                                                         id="edit-specializations"
                                                         name="specializations"
@@ -574,7 +574,7 @@ export default function DepartmentsPage() {
                                                 </div>
 
                                                 <div className="space-y-2">
-                                                    <Label htmlFor="edit-equipment">Equipment (comma-separated)</Label>
+                                                    <Label htmlFor="edit-equipment">Оборудование</Label>
                                                     <Textarea
                                                         id="edit-equipment"
                                                         name="equipment"
@@ -591,10 +591,10 @@ export default function DepartmentsPage() {
                                                             setSelectedDepartment(null)
                                                         }}
                                                     >
-                                                        Cancel
+                                                        Отменить
                                                     </Button>
                                                     <Button type="submit" disabled={isPending}>
-                                                        {isPending ? "Updating..." : "Update Department"}
+                                                        {isPending ? "Обновление..." : "Обновить"}
                                                     </Button>
                                                 </div>
                                             </form>
@@ -606,24 +606,23 @@ export default function DepartmentsPage() {
                                     <AlertDialogTrigger asChild>
                                         <Button variant="outline" size="sm" className="text-red-600 hover:text-red-700">
                                             <Trash2 className="h-4 w-4 mr-1" />
-                                            Delete
+                                            Удалить
                                         </Button>
                                     </AlertDialogTrigger>
                                     <AlertDialogContent>
                                         <AlertDialogHeader>
-                                            <AlertDialogTitle>Delete Department</AlertDialogTitle>
+                                            <AlertDialogTitle>Удалить отделение</AlertDialogTitle>
                                             <AlertDialogDescription>
-                                                Are you sure you want to delete the {department.name} department? This action cannot be undone
-                                                and will affect all associated data.
+                                                Вы уверены, что хотите удалить {department.name} ? Это действие не может быть отменено и повлияет на все связанные данные.
                                             </AlertDialogDescription>
                                         </AlertDialogHeader>
                                         <AlertDialogFooter>
-                                            <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                            <AlertDialogCancel>Отменить</AlertDialogCancel>
                                             <AlertDialogAction
                                                 onClick={() => handleDeleteDepartment(department.id, department.name)}
                                                 className="bg-red-600 hover:bg-red-700"
                                             >
-                                                Delete Department
+                                                Удалить отделение
                                             </AlertDialogAction>
                                         </AlertDialogFooter>
                                     </AlertDialogContent>

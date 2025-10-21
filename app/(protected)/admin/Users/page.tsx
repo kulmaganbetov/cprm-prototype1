@@ -194,13 +194,13 @@ const UserCRUDPage = () => {
     try {
       startTransition(async () => {
         const formDataObj = new FormData()
-        formDataObj.append("username", formData.username)
-        formDataObj.append("name", formData.name)
-        formDataObj.append("email", formData.email)
-        formDataObj.append("role", formData.role as string)
-        formDataObj.append("department", formData.department)
+        formDataObj.append("Логин", formData.username)
+        formDataObj.append("Имя", formData.name)
+        formDataObj.append("Email", formData.email)
+        formDataObj.append("Роль", formData.role as string)
+        formDataObj.append("Отделение", formData.department)
         if (formData.password) {
-          formDataObj.append("password", formData.password)
+          formDataObj.append("Пароль", formData.password)
         }
 
         const result = await createUserAction(formDataObj)
@@ -390,7 +390,7 @@ const UserCRUDPage = () => {
     <form onSubmit={onSubmit} className="space-y-4">
       <div className="grid grid-cols-2 gap-4">
         <div className="space-y-2">
-          <Label htmlFor="username">Username *</Label>
+          <Label htmlFor="username">Логин *</Label>
           <Input
             id="username"
             value={formData.username}
@@ -401,7 +401,7 @@ const UserCRUDPage = () => {
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="name">Full Name *</Label>
+          <Label htmlFor="name">ФИО *</Label>
           <Input
             id="name"
             value={formData.name}
@@ -426,7 +426,7 @@ const UserCRUDPage = () => {
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="password">Password {!isEdit && "*"}</Label>
+          <Label htmlFor="password">Пароль {!isEdit && "*"}</Label>
           <Input
             id="password"
             type="password"
@@ -441,10 +441,10 @@ const UserCRUDPage = () => {
 
       <div className="grid grid-cols-2 gap-4">
         <div className="space-y-2">
-          <Label htmlFor="role">Role *</Label>
+          <Label htmlFor="role">Роль *</Label>
           <Select value={formData.role} onValueChange={handleSelectChange("role")} disabled={isPending}>
             <SelectTrigger>
-              <SelectValue placeholder="Select role" />
+              <SelectValue placeholder="Выберите роль" />
             </SelectTrigger>
             <SelectContent>
               {roles.map((role) => (
@@ -456,13 +456,13 @@ const UserCRUDPage = () => {
           </Select>
         </div>
         <div className="space-y-2">
-          <Label htmlFor="department">Department</Label>
+          <Label htmlFor="department">Отделение</Label>
           <Select value={formData.department} onValueChange={handleSelectChange("department")} disabled={isPending}>
             <SelectTrigger>
               <SelectValue placeholder="Select department" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="none">None</SelectItem>
+              <SelectItem value="none">Нет</SelectItem>
               {departments.map((dept) => (
                 <SelectItem key={dept} value={dept}>
                   {dept}
@@ -495,9 +495,9 @@ const UserCRUDPage = () => {
               {isEdit ? "Updating..." : "Creating..."}
             </>
           ) : isEdit ? (
-            "Update User"
+            "Редактировать данные"
           ) : (
-            "Create User"
+            "Создать пользователя"
           )}
         </Button>
       </div>
@@ -511,27 +511,27 @@ const UserCRUDPage = () => {
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div className="flex items-center space-x-2">
           <Users className="h-6 w-6" />
-          <h1 className="text-3xl font-bold">User Management</h1>
+          <h1 className="text-3xl font-bold">Управление пользователями</h1>
         </div>
 
         <div className="flex flex-col md:flex-row md:items-center md:space-x-2 space-y-2 md:space-y-0">
           <Button variant="outline" onClick={loadUsers} disabled={isPending}>
             <RefreshCw className={`h-4 w-4 mr-2 ${isPending ? "animate-spin" : ""}`} />
-            Refresh
+            Обновить
           </Button>
 
           <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
             <DialogTrigger asChild>
               <Button onClick={resetForm}>
                 <Plus className="h-4 w-4 mr-2" />
-                Add User
+                Добавить пользователя
               </Button>
             </DialogTrigger>
             <DialogContent className="max-w-xs md:max-w-2xl">
               <DialogHeader>
-                <DialogTitle>Create New User</DialogTitle>
+                <DialogTitle>Добавить пользователя</DialogTitle>
                 <DialogDescription>
-                  Add a new user to the hospital management system.
+                  Добавьте нового пользователя в систему управления клиники.
                 </DialogDescription>
               </DialogHeader>
               <UserForm onSubmit={handleCreateUser} />
@@ -543,17 +543,17 @@ const UserCRUDPage = () => {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Users</CardTitle>
+            <CardTitle className="text-sm font-medium">Количество пользователей</CardTitle>
             <Users className="h-4 w-4 text-blue-600" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{stats?.total || users.length}</div>
-            <p className="text-xs text-muted-foreground">Active users</p>
+            <p className="text-xs text-muted-foreground">Активные</p>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Doctors</CardTitle>
+            <CardTitle className="text-sm font-medium">Врачи</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
@@ -563,7 +563,7 @@ const UserCRUDPage = () => {
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Nurses</CardTitle>
+            <CardTitle className="text-sm font-medium">Медсестры</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
@@ -573,7 +573,7 @@ const UserCRUDPage = () => {
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Admin Users</CardTitle>
+            <CardTitle className="text-sm font-medium">Администраторы</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
@@ -585,8 +585,8 @@ const UserCRUDPage = () => {
 
       <Card>
         <CardHeader>
-          <CardTitle>Users</CardTitle>
-          <CardDescription>Manage hospital staff and user accounts</CardDescription>
+          <CardTitle>Пользователи</CardTitle>
+          <CardDescription>Управление учетными записями пользователей</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="flex items-center space-x-2 mb-4">
@@ -604,25 +604,25 @@ const UserCRUDPage = () => {
                 <thead className="bg-gray-50">
                   <tr>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Username
+                      Логин
                     </th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Name
+                      Имя
                     </th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                       Email
                     </th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Role
+                      Роль
                     </th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Department
+                      Отделение
                     </th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Status
+                      Статус
                     </th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Actions
+                      Действие
                     </th>
                   </tr>
                 </thead>
@@ -664,16 +664,16 @@ const UserCRUDPage = () => {
                             </AlertDialogTrigger>
                             <AlertDialogContent>
                               <AlertDialogHeader>
-                                <AlertDialogTitle>Delete User</AlertDialogTitle>
+                                <AlertDialogTitle>Удалить пользователя</AlertDialogTitle>
                                 <AlertDialogDescription>
-                                  Are you sure you want to delete {user.name}? This action cannot be undone. If the user
-                                  has associated data, they will be deactivated instead.
+                                  Вы уверены, что хотите удалить {user.name}? Это действие нельзя отменить. Если у пользователя
+есть связанные данные, они будут деактивированы.
                                 </AlertDialogDescription>
                               </AlertDialogHeader>
                               <AlertDialogFooter>
                                 <AlertDialogCancel>Cancel</AlertDialogCancel>
                                 <AlertDialogAction onClick={() => handleDeleteUser(user.id, user.name)}>
-                                  Delete
+                                  Удалить
                                 </AlertDialogAction>
                               </AlertDialogFooter>
                             </AlertDialogContent>
@@ -691,7 +691,7 @@ const UserCRUDPage = () => {
             <div className="text-center py-8 text-gray-500">
               <User className="h-12 w-12 text-gray-400 mx-auto mb-4" />
               <p>Loading users...</p>
-              <p className="text-gray-600">Please wait while we fetch the user data.</p>
+              <p className="text-gray-600">Пожалуйста, подождите, пока мы получим данные пользователя.</p>
             </div>
           ) : (
             filteredUsers.length === 0 && (
@@ -706,8 +706,8 @@ const UserCRUDPage = () => {
       <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
         <DialogContent className="max-w-xs md:max-w-2xl">
           <DialogHeader>
-            <DialogTitle>Edit User</DialogTitle>
-            <DialogDescription>Update user information and permissions.</DialogDescription>
+            <DialogTitle>Изменить пользователя</DialogTitle>
+            <DialogDescription>Обновите информацию о пользователе и разрешения.</DialogDescription>
           </DialogHeader>
           <UserForm isEdit={true} onSubmit={handleUpdateUser} />
         </DialogContent>

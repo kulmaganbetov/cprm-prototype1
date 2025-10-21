@@ -111,21 +111,21 @@ export default function DoctorPatientsPage() {
         <main className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-6">
           <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6">
             <div>
-              <h1 className="text-2xl font-bold text-gray-900">Patient Management</h1>
-              <p className="text-gray-500">Manage and view patient records</p>
+              <h1 className="text-2xl font-bold text-gray-900">Управление пациентами</h1>
+              <p className="text-gray-500">Управление и просмотр записей пациентов</p>
             </div>
 
             <Dialog open={showAddDialog} onOpenChange={setShowAddDialog}>
               <DialogTrigger asChild>
                 <Button className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700">
                   <Plus className="mr-2 h-4 w-4" />
-                  Add New Patient
+                  Добавить пациента
                 </Button>
               </DialogTrigger>
               <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
                 <DialogHeader>
-                  <DialogTitle>Add New Patient</DialogTitle>
-                  <DialogDescription>Enter the patient's information to create a new record.</DialogDescription>
+                  <DialogTitle>Добавить нового пациента</DialogTitle>
+                  <DialogDescription>Введите информацию о пациенте, чтобы создать новую запись.</DialogDescription>
                 </DialogHeader>
                 <PatientForm onSuccess={handlePatientSuccess} onCancel={() => setShowAddDialog(false)} />
               </DialogContent>
@@ -138,7 +138,7 @@ export default function DoctorPatientsPage() {
                 <div className="relative flex-1">
                   <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
                   <Input
-                    placeholder="Search patients by name, ID, phone, or condition..."
+                    placeholder="Поиск пациентов по имени, идентификатору, телефону или состоянию..."
                     className="pl-10"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
@@ -146,7 +146,7 @@ export default function DoctorPatientsPage() {
                   />
                 </div>
                 <Button onClick={handleSearch} variant="outline">
-                  Search
+                  Поиск
                 </Button>
               </div>
             </CardContent>
@@ -156,7 +156,7 @@ export default function DoctorPatientsPage() {
             <Card className="text-center py-12">
               <CardContent>
                 <User className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-                <h3 className="text-lg font-medium text-gray-900 mb-2">Loading patients...</h3>
+                <h3 className="text-lg font-medium text-gray-900 mb-2">Загрузка...</h3>
                 <p className="text-gray-500">Please wait while we fetch the patient data.</p>
               </CardContent>
             </Card>
@@ -164,8 +164,8 @@ export default function DoctorPatientsPage() {
             <Card className="text-center py-12">
               <CardContent>
                 <User className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-                <h3 className="text-lg font-medium text-gray-900 mb-2">No patients found</h3>
-                <p className="text-gray-500">Try adjusting your search criteria or add a new patient</p>
+                <h3 className="text-lg font-medium text-gray-900 mb-2">Нет данных</h3>
+                <p className="text-gray-500">Попробуйте изменить критерии поиска или добавьте нового пациента.</p>
               </CardContent>
             </Card>
           ) :
@@ -195,24 +195,24 @@ export default function DoctorPatientsPage() {
                     <CardContent className="space-y-3">
                       <div className="grid grid-cols-2 gap-2 text-sm">
                         <div>
-                          <span className="text-gray-500">Age:</span>
-                          <span className="ml-1 font-medium">{patient.age} yrs</span>
+                          <span className="text-gray-500">Возраст:</span>
+                          <span className="ml-1 font-medium">{patient.age} лет</span>
                         </div>
                         <div>
-                          <span className="text-gray-500">Gender:</span>
+                          <span className="text-gray-500">Пол:</span>
                           <span className="ml-1 font-medium">{patient.gender}</span>
                         </div>
                       </div>
 
                       <div>
-                        <span className="text-gray-500 text-sm">Condition:</span>
+                        <span className="text-gray-500 text-sm">Состояние здоровья:</span>
                         <p className="font-medium">{patient.condition || "N/A"}</p>
                       </div>
 
                       <div className="flex items-center text-sm text-gray-600">
                         <Calendar className="h-3 w-3 mr-1" />
                         <span>
-                          Last visit: {patient.lastVisit ? new Date(patient.lastVisit).toLocaleDateString() : "N/A"}
+                          Последний визит: {patient.lastVisit ? new Date(patient.lastVisit).toLocaleDateString() : "N/A"}
                         </span>
                       </div>
 
@@ -226,7 +226,7 @@ export default function DoctorPatientsPage() {
                               onClick={() => setSelectedPatient(patient)}
                             >
                               <FileText className="h-3 w-3 mr-1" />
-                              View
+                              Просмотр
                             </Button>
                           </DialogTrigger>
                           <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
@@ -240,28 +240,28 @@ export default function DoctorPatientsPage() {
                                       .join("")}
                                   </AvatarFallback>
                                 </Avatar>
-                                <span>{patient.name} - Medical Records</span>
+                                <span>{patient.name} - Медицинские записи</span>
                               </DialogTitle>
-                              <DialogDescription>Complete medical history and current status</DialogDescription>
+                              <DialogDescription>Полная история болезни и текущий статус</DialogDescription>
                             </DialogHeader>
 
                             <Tabs defaultValue="overview" className="w-full">
                               <TabsList className="grid w-full grid-cols-2">
-                                <TabsTrigger value="overview">Overview</TabsTrigger>
-                                <TabsTrigger value="medications">Medications</TabsTrigger>
+                                <TabsTrigger value="overview">Обзор</TabsTrigger>
+                                <TabsTrigger value="medications">Лечение</TabsTrigger>
                               </TabsList>
 
                               <TabsContent value="overview" className="space-y-4">
                                 <div className="grid grid-cols-2 gap-4">
                                   <Card>
                                     <CardHeader className="pb-2">
-                                      <CardTitle className="text-sm">Patient Information</CardTitle>
+                                      <CardTitle className="text-sm">Информация для пациентов</CardTitle>
                                     </CardHeader>
                                     <CardContent className="space-y-2">
                                       <div className="flex items-center">
                                         <User className="h-4 w-4 mr-2 text-gray-500" />
                                         <span className="text-sm">
-                                          {patient.age} years, {patient.gender}
+                                          {patient.age} лет, {patient.gender}
                                         </span>
                                       </div>
                                       <div className="flex items-center">
@@ -277,21 +277,21 @@ export default function DoctorPatientsPage() {
 
                                   <Card>
                                     <CardHeader className="pb-2">
-                                      <CardTitle className="text-sm">Current Status</CardTitle>
+                                      <CardTitle className="text-sm">Текущий статус</CardTitle>
                                     </CardHeader>
                                     <CardContent className="space-y-2">
                                       <div>
-                                        <span className="text-sm text-gray-500">Condition:</span>
+                                        <span className="text-sm text-gray-500">Состояние:</span>
                                         <p className="font-medium">{patient.condition || "N/A"}</p>
                                       </div>
                                       <div>
-                                        <span className="text-sm text-gray-500">Status:</span>
+                                        <span className="text-sm text-gray-500">Статус:</span>
                                         <Badge className={`ml-2 ${getStatusColor(patient.status)}`}>{patient.status}</Badge>
                                       </div>
                                       <div className="flex items-center">
                                         <Clock className="h-4 w-4 mr-2 text-gray-500" />
                                         <span className="text-sm">
-                                          Next:{" "}
+                                          Следующий:{" "}
                                           {patient.nextAppointment
                                             ? new Date(patient.nextAppointment).toLocaleDateString()
                                             : "N/A"}
@@ -303,7 +303,7 @@ export default function DoctorPatientsPage() {
 
                                 <Card>
                                   <CardHeader className="pb-2">
-                                    <CardTitle className="text-sm">Allergies</CardTitle>
+                                    <CardTitle className="text-sm">Аллергия</CardTitle>
                                   </CardHeader>
                                   <CardContent>
                                     <div className="flex flex-wrap gap-2">
@@ -318,7 +318,7 @@ export default function DoctorPatientsPage() {
                                           </Badge>
                                         ))
                                       ) : (
-                                        <span className="text-gray-500">No known allergies</span>
+                                        <span className="text-gray-500">Нет аллергии</span>
                                       )}
                                     </div>
                                   </CardContent>
@@ -328,7 +328,7 @@ export default function DoctorPatientsPage() {
                               <TabsContent value="medications" className="space-y-4">
                                 <Card>
                                   <CardHeader>
-                                    <CardTitle className="text-sm">Current Medications</CardTitle>
+                                    <CardTitle className="text-sm">Текущие лекарства</CardTitle>
                                   </CardHeader>
                                   <CardContent>
                                     <div className="space-y-2">
@@ -363,7 +363,7 @@ export default function DoctorPatientsPage() {
                                               <div className="flex items-center justify-between">
                                                 <span className="font-medium text-gray-900">{medication.name}</span>
                                                 <div className="flex gap-2">
-                                                  <Badge variant="outline">Active</Badge>
+                                                  <Badge variant="outline">Активен</Badge>
                                                   {medication.drugInfo && (
                                                     <Badge
                                                       variant={
@@ -372,25 +372,25 @@ export default function DoctorPatientsPage() {
                                                           : "secondary"
                                                       }
                                                     >
-                                                      Stock: {medication.drugInfo.currentStock}
+                                                      Остаток: {medication.drugInfo.currentStock}
                                                     </Badge>
                                                   )}
                                                 </div>
                                               </div>
                                               <div className="mt-1 text-sm text-gray-600">
-                                                <span className="mr-4">Dosage: {medication.dosage}</span>
-                                                <span className="mr-4">Frequency: {medication.frequency}</span>
-                                                <span>Duration: {medication.duration}</span>
+                                                <span className="mr-4">Доза мг.: {medication.dosage}</span>
+                                                <span className="mr-4">Частота: {medication.frequency}</span>
+                                                <span>Продолжительность: {medication.duration}</span>
                                               </div>
                                               {medication.drugInfo && (
                                                 <div className="mt-1 text-xs text-gray-500">
                                                   <span className="mr-4">
-                                                    Category: {medication.drugInfo.category || "N/A"}
+                                                    Категория: {medication.drugInfo.category || "N/A"}
                                                   </span>
-                                                  <span className="mr-4">Location: {medication.drugInfo.location}</span>
+                                                  <span className="mr-4">Локация: {medication.drugInfo.location}</span>
                                                   {medication.drugInfo.expiryDate && (
                                                     <span>
-                                                      Expires:{" "}
+                                                      Срок годности:{" "}
                                                       {new Date(medication.drugInfo.expiryDate).toLocaleDateString()}
                                                     </span>
                                                   )}
@@ -403,7 +403,7 @@ export default function DoctorPatientsPage() {
                                               )}
                                               {medication.prescriptionDate && (
                                                 <p className="mt-1 text-xs text-gray-400">
-                                                  Prescribed: {new Date(medication.prescriptionDate).toLocaleDateString()}
+                                                  Прописано: {new Date(medication.prescriptionDate).toLocaleDateString()}
                                                 </p>
                                               )}
                                             </div>
@@ -411,7 +411,7 @@ export default function DoctorPatientsPage() {
                                         ),
                                       )}
                                       {(!patient.medications || patient.medications.length === 0) && (
-                                        <div className="text-center py-4 text-gray-500">No current medications</div>
+                                        <div className="text-center py-4 text-gray-500">Нет текущих лекарств</div>
                                       )}
                                     </div>
                                   </CardContent>
@@ -432,13 +432,13 @@ export default function DoctorPatientsPage() {
                               }}
                             >
                               <Edit className="h-3 w-3 mr-1" />
-                              Edit
+                              Изменить
                             </Button>
                           </DialogTrigger>
                           <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
                             <DialogHeader>
-                              <DialogTitle>Edit Patient</DialogTitle>
-                              <DialogDescription>Update the patient's information.</DialogDescription>
+                              <DialogTitle>Изменить пациента</DialogTitle>
+                              <DialogDescription>Обновить информацию о пациенте.</DialogDescription>
                             </DialogHeader>
                             {editingPatient && (
                               <PatientForm
@@ -457,24 +457,24 @@ export default function DoctorPatientsPage() {
                           <AlertDialogTrigger asChild>
                             <Button variant="outline" size="sm" className="text-red-600 hover:text-red-700">
                               <X className="h-3 w-3 mr-1" />
-                              Deactivate
+                              Удалить
                             </Button>
                           </AlertDialogTrigger>
                           <AlertDialogContent>
                             <AlertDialogHeader>
-                              <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                              <AlertDialogTitle>Вы уверены?</AlertDialogTitle>
                               <AlertDialogDescription>
-                                This will deactivate the patient record for {patient.name}. This action can be reversed by
-                                editing the patient's status.
+                                Это приведет к деактивации записи пациента для {patient.name}. Это действие можно отменить,
+                                отредактировав статус пациента.
                               </AlertDialogDescription>
                             </AlertDialogHeader>
                             <AlertDialogFooter>
-                              <AlertDialogCancel>Cancel</AlertDialogCancel>
+                              <AlertDialogCancel>Отменить</AlertDialogCancel>
                               <AlertDialogAction
                                 onClick={() => decactivatePatient(patient.id)}
                                 className="bg-red-600 hover:bg-red-700"
                               >
-                                Deactivate
+                                Деактивировать
                               </AlertDialogAction>
                             </AlertDialogFooter>
                           </AlertDialogContent>

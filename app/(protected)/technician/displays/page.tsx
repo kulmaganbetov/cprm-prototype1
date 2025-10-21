@@ -406,7 +406,7 @@ export default function DisplayManagement() {
                 Cancel
               </Button>
               <Button type="submit" disabled={isPending}>
-                {isPending ? "Updating..." : "Update Display"}
+                {isPending ? "Updating..." : "Обновить"}
               </Button>
             </div>
           </form>

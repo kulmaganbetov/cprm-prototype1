@@ -15,9 +15,9 @@ export default async function InventoryPage() {
         <main className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-6">
           <div className="flex justify-between items-center mb-6">
             <div>
-              <h1 className="text-2xl font-bold text-gray-900">Pharmacy Inventory</h1>
+              <h1 className="text-2xl font-bold text-gray-900">Инвентарь препаратов</h1>
               <p className="text-gray-500">
-                {new Date().toLocaleDateString("en-IN", {
+                {new Date().toLocaleDateString("ru-IN", {
                   weekday: "long",
                   year: "numeric",
                   month: "long",
@@ -27,7 +27,7 @@ export default async function InventoryPage() {
             </div>
           </div>
 
-          <Suspense fallback={<div>Loading inventory...</div>}>
+          <Suspense fallback={<div>Загрузка препаратов...</div>}>
             <InventoryClient inventory={inventory} />
           </Suspense>
         </main>

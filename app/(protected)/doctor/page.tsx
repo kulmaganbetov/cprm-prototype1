@@ -352,10 +352,10 @@ export default function DoctorDashboard() {
         <main className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-6">
           <div className="flex justify-between items-center mb-6">
             <div>
-              <h1 className="text-2xl font-bold text-gray-900">Doctor Dashboard</h1>
+              <h1 className="text-2xl font-bold text-gray-900">Панель управления доктора</h1>
               <p className="text-gray-500">
-                Welcome, Dr. {user?.name} •{" "}
-                {currentDate.toLocaleDateString("en-IN", {
+                Привет, {user?.name} •{" "}
+                {currentDate.toLocaleDateString("ru-IN", {
                   weekday: "long",
                   year: "numeric",
                   month: "long",
@@ -368,22 +368,22 @@ export default function DoctorDashboard() {
               <DialogTrigger asChild>
                 <Button className="bg-blue-600 hover:bg-blue-700">
                   <FileText className="mr-2 h-4 w-4" />
-                  New Prescription
+                  Новый рецепт
                 </Button>
               </DialogTrigger>
               <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
                 <DialogHeader>
                   <DialogTitle className="flex items-center space-x-2">
                     <FileText className="h-5 w-5 text-blue-600" />
-                    <span>Create New Prescription</span>
+                    <span>Создать новый рецепт</span>
                   </DialogTitle>
-                  <DialogDescription>Create a new prescription for a patient</DialogDescription>
+                  <DialogDescription>Создать новый рецепт для пациента</DialogDescription>
                 </DialogHeader>
 
                 <div className="space-y-6">
                   <Card>
                     <CardHeader className="pb-3">
-                      <CardTitle className="text-lg">Patient Information</CardTitle>
+                      <CardTitle className="text-lg">Информация пациента</CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">
                       {!selectedPatient ? (
@@ -391,7 +391,7 @@ export default function DoctorDashboard() {
                           <div className="relative">
                             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
                             <Input
-                              placeholder="Search patient by name or ID..."
+                              placeholder="Искать по имени или ID..."
                               className="pl-10"
                               value={patientSearch}
                               onChange={(e) => handlePatientSearch(e.target.value)}
@@ -413,7 +413,7 @@ export default function DoctorDashboard() {
                                     <div>
                                       <p className="font-medium">{patient.name}</p>
                                       <p className="text-sm text-gray-600">
-                                        {patient.id} • {patient.age} yrs, {patient.gender}
+                                        {patient.id} • {patient.age} лет, {patient.gender}
                                       </p>
                                     </div>
                                     <Badge variant="outline">{patient.condition}</Badge>
@@ -432,17 +432,17 @@ export default function DoctorDashboard() {
                             <div>
                               <p className="font-medium">{selectedPatient.name}</p>
                               <p className="text-sm text-gray-600">
-                                {selectedPatient.id} • {selectedPatient.age} yrs, {selectedPatient.gender}
+                                {selectedPatient.id} • {selectedPatient.age} лет, {selectedPatient.gender}
                               </p>
                               {selectedPatient.allergies.length > 0 && (
                                 <p className="text-sm text-red-600">
-                                  Allergies: {selectedPatient.allergies.join(", ")}
+                                  Аллергия: {selectedPatient.allergies.join(", ")}
                                 </p>
                               )}
                             </div>
                           </div>
                           <Button variant="outline" size="sm" onClick={() => setSelectedPatient(null)}>
-                            Change Patient
+                            Изменить данные
                           </Button>
                         </div>
                       )}
@@ -451,11 +451,11 @@ export default function DoctorDashboard() {
 
                   <Card>
                     <CardHeader className="pb-3">
-                      <CardTitle className="text-lg">Diagnosis</CardTitle>
+                      <CardTitle className="text-lg">Диагноз</CardTitle>
                     </CardHeader>
                     <CardContent>
                       <Textarea
-                        placeholder="Enter diagnosis..."
+                        placeholder="Введите диагноз..."
                         value={diagnosis}
                         onChange={(e) => setDiagnosis(e.target.value)}
                         rows={3}
@@ -466,10 +466,10 @@ export default function DoctorDashboard() {
                   <Card>
                     <CardHeader className="pb-3">
                       <div className="flex justify-between items-center">
-                        <CardTitle className="text-lg">Medications</CardTitle>
+                        <CardTitle className="text-lg">Лекарства</CardTitle>
                         <Button onClick={addMedication} size="sm">
                           <Plus className="h-4 w-4 mr-1" />
-                          Add Medication
+                          Добавить лекарство
                         </Button>
                       </div>
                     </CardHeader>
@@ -477,15 +477,15 @@ export default function DoctorDashboard() {
                       {medications.length === 0 ? (
                         <div className="text-center py-8 text-gray-500">
                           <Pill className="h-12 w-12 mx-auto mb-2 text-gray-300" />
-                          <p>No medications added yet</p>
-                          <p className="text-sm">Click "Add Medication" to start</p>
+                          <p>Пока нет добавленных лекарств.</p>
+                          <p className="text-sm">Нажмите «Добавить лекарство», чтобы начать</p>
                         </div>
                       ) : (
                         medications.map((medication, index) => (
                           <Card key={medication.id} className="border-l-4 border-l-blue-400">
                             <CardContent className="pt-4">
                               <div className="flex justify-between items-start mb-3">
-                                <h4 className="font-medium">Medication {index + 1}</h4>
+                                <h4 className="font-medium">Препарат {index + 1}</h4>
                                 <Button
                                   variant="ghost"
                                   size="sm"
@@ -498,7 +498,7 @@ export default function DoctorDashboard() {
 
                               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div className="space-y-2 md:col-span-2">
-                                  <Label>Medication Name</Label>
+                                  <Label>Имя препарата</Label>
                                   {!medication.isCustom ? (
                                     <div className="space-y-2">
                                       <div className="relative">
@@ -506,7 +506,7 @@ export default function DoctorDashboard() {
                                           <div className="relative flex-1">
                                             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
                                             <Input
-                                              placeholder="Search medications..."
+                                              placeholder="Поиск препаратов..."
                                               className="pl-10"
                                               value={drugSearchQuery}
                                               onChange={(e) => setDrugSearchQuery(e.target.value)}
@@ -517,7 +517,7 @@ export default function DoctorDashboard() {
                                             size="sm"
                                             onClick={() => updateMedication(medication.id, "isCustom", true)}
                                           >
-                                            Custom
+                                            Индивидуальные лекарства
                                           </Button>
                                         </div>
 
@@ -552,7 +552,7 @@ export default function DoctorDashboard() {
                                                 ))}
                                               </>
                                             ) : (
-                                              <div className="p-2 text-center text-gray-500">No medications found</div>
+                                              <div className="p-2 text-center text-gray-500">Лекарства не найдены</div>
                                             )}
                                           </div>
                                         )}
@@ -571,7 +571,7 @@ export default function DoctorDashboard() {
                                             onClick={() => updateMedication(medication.id, "drugName", "")}
                                           >
                                             <X className="h-4 w-4" />
-                                            <span className="sr-only">Clear selection</span>
+                                            <span className="sr-only">Очистить выбор</span>
                                           </Button>
                                         </div>
                                       )}
@@ -581,15 +581,15 @@ export default function DoctorDashboard() {
                                           <div className="text-xs text-gray-600 bg-gray-50 p-2 rounded">
                                             <div className="flex items-center justify-between">
                                               <span>
-                                                Stock:{" "}
+                                                Остаток:{" "}
                                                 {
                                                   availableDrugs.find((d) => d.drugName === medication.drugName)
                                                     ?.currentStock
                                                 }{" "}
-                                                units
+                                                шт
                                               </span>
                                               <span>
-                                                Location:{" "}
+                                                Локация:{" "}
                                                 {
                                                   availableDrugs.find((d) => d.drugName === medication.drugName)
                                                     ?.location
@@ -603,7 +603,7 @@ export default function DoctorDashboard() {
                                     <div className="space-y-2">
                                       <div className="flex items-center space-x-2 text-orange-600 text-sm">
                                         <AlertCircle className="h-4 w-4" />
-                                        <span>Custom medication (not in inventory)</span>
+                                        <span>Индивидуальные лекарства (нет в инвентаре)</span>
                                         <Button
                                           variant="ghost"
                                           size="sm"
@@ -613,7 +613,7 @@ export default function DoctorDashboard() {
                                           }}
                                           className="text-blue-600 hover:text-blue-700 p-0 h-auto"
                                         >
-                                          Back to inventory
+                                          Назад в инвентарь
                                         </Button>
                                       </div>
                                       <Input
@@ -626,7 +626,7 @@ export default function DoctorDashboard() {
                                 </div>
 
                                 <div className="space-y-2">
-                                  <Label>Dosage</Label>
+                                  <Label>Доза в мг.</Label>
                                   <Input
                                     placeholder="e.g., 1 tablet"
                                     value={medication.dosage}
@@ -635,7 +635,7 @@ export default function DoctorDashboard() {
                                 </div>
 
                                 <div className="space-y-2">
-                                  <Label>Frequency</Label>
+                                  <Label>Частота</Label>
                                   <Select
                                     value={medication.frequency}
                                     onValueChange={(value) => updateMedication(medication.id, "frequency", value)}
@@ -644,38 +644,38 @@ export default function DoctorDashboard() {
                                       <SelectValue placeholder="Select frequency" />
                                     </SelectTrigger>
                                     <SelectContent>
-                                      <SelectItem value="1-0-0">Once daily (Morning)</SelectItem>
-                                      <SelectItem value="0-1-0">Once daily (Afternoon)</SelectItem>
-                                      <SelectItem value="0-0-1">Once daily (Evening)</SelectItem>
-                                      <SelectItem value="1-0-1">Twice daily</SelectItem>
-                                      <SelectItem value="1-1-1">Three times daily</SelectItem>
-                                      <SelectItem value="1-1-1-1">Four times daily</SelectItem>
+                                      <SelectItem value="1-0-0">Раз в день (утром)</SelectItem>
+                                      <SelectItem value="0-1-0">Один раз в день (день)</SelectItem>
+                                      <SelectItem value="0-0-1">Один раз в день (вечер)</SelectItem>
+                                      <SelectItem value="1-0-1">Дважды в день</SelectItem>
+                                      <SelectItem value="1-1-1">Три раза в день</SelectItem>
+                                      <SelectItem value="1-1-1-1">Четыре раза в день</SelectItem>
                                     </SelectContent>
                                   </Select>
                                 </div>
 
                                 <div className="space-y-2">
-                                  <Label>Duration</Label>
+                                  <Label>Продолжительность</Label>
                                   <Select
                                     value={medication.duration}
                                     onValueChange={(value) => updateMedication(medication.id, "duration", value)}
                                   >
                                     <SelectTrigger>
-                                      <SelectValue placeholder="Select duration" />
+                                      <SelectValue placeholder="Выберите продолжительность" />
                                     </SelectTrigger>
                                     <SelectContent>
-                                      <SelectItem value="3 days">3 days</SelectItem>
-                                      <SelectItem value="5 days">5 days</SelectItem>
-                                      <SelectItem value="7 days">1 week</SelectItem>
-                                      <SelectItem value="14 days">2 weeks</SelectItem>
-                                      <SelectItem value="30 days">1 month</SelectItem>
-                                      <SelectItem value="90 days">3 months</SelectItem>
+                                      <SelectItem value="3 days">3 дня</SelectItem>
+                                      <SelectItem value="5 days">5 дней</SelectItem>
+                                      <SelectItem value="7 days">1 неделя</SelectItem>
+                                      <SelectItem value="14 days">2 недели</SelectItem>
+                                      <SelectItem value="30 days">1 месяц</SelectItem>
+                                      <SelectItem value="90 days">3 месяца</SelectItem>
                                     </SelectContent>
                                   </Select>
                                 </div>
 
                                 <div className="space-y-2">
-                                  <Label>Special Instructions</Label>
+                                  <Label>Специальные инструкции</Label>
                                   <Input
                                     placeholder="e.g., Take with food, Before meals"
                                     value={medication.instructions}
@@ -693,11 +693,11 @@ export default function DoctorDashboard() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <Card>
                       <CardHeader className="pb-3">
-                        <CardTitle className="text-lg">Follow-up</CardTitle>
+                        <CardTitle className="text-lg">Дата</CardTitle>
                       </CardHeader>
                       <CardContent>
                         <div className="space-y-2">
-                          <Label>Next Appointment Date</Label>
+                          <Label>Дата следующего приема</Label>
                           <Input type="date" value={followUpDate} onChange={(e) => setFollowUpDate(e.target.value)} />
                         </div>
                       </CardContent>
@@ -705,11 +705,11 @@ export default function DoctorDashboard() {
 
                     <Card>
                       <CardHeader className="pb-3">
-                        <CardTitle className="text-lg">Additional Notes</CardTitle>
+                        <CardTitle className="text-lg">Дополнительные примечания</CardTitle>
                       </CardHeader>
                       <CardContent>
                         <Textarea
-                          placeholder="Any additional instructions or notes..."
+                          placeholder="Любые дополнительные инструкции или примечания..."
                           value={notes}
                           onChange={(e) => setNotes(e.target.value)}
                           rows={3}
@@ -730,10 +730,10 @@ export default function DoctorDashboard() {
                       {isPending ? (
                         <>
                           <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                          Creating...
+                          Создание...
                         </>
                       ) : (
-                        "Create Prescription"
+                        "Создать назначение"
                       )}
                     </Button>
                   </div>
@@ -745,53 +745,53 @@ export default function DoctorDashboard() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Total Patients</CardTitle>
+                <CardTitle className="text-sm font-medium">Количество пациентов</CardTitle>
                 <Users className="h-4 w-4 text-blue-600" />
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold">{stats?.totalPatients || 0}</div>
-                <p className="text-xs text-muted-foreground">Active in system</p>
+                <p className="text-xs text-muted-foreground">Активен</p>
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Prescriptions Today</CardTitle>
+                <CardTitle className="text-sm font-medium">Рецепты сегодня</CardTitle>
                 <FileText className="h-4 w-4 text-green-600" />
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold">{stats?.prescriptionsToday || 0}</div>
-                <p className="text-xs text-muted-foreground">Created today</p>
+                <p className="text-xs text-muted-foreground">Создано сегодня</p>
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Today's Appointments</CardTitle>
+                <CardTitle className="text-sm font-medium">Сегодняшние назначения</CardTitle>
                 <Calendar className="h-4 w-4 text-purple-600" />
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold">{stats?.todayAppointments || 0}</div>
-                <p className="text-xs text-muted-foreground">{stats?.completedAppointments || 0} completed</p>
+                <p className="text-xs text-muted-foreground">{stats?.completedAppointments || 0} закончено</p>
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Pending Actions</CardTitle>
+                <CardTitle className="text-sm font-medium">Ожидающие действия</CardTitle>
                 <Activity className="h-4 w-4 text-orange-600" />
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold">{stats?.pendingPrescriptions || 0}</div>
-                <p className="text-xs text-muted-foreground">Awaiting pharmacy</p>
+                <p className="text-xs text-muted-foreground">Ожидание лекарств</p>
               </CardContent>
             </Card>
           </div>
 
           <Tabs defaultValue="patients" className="space-y-6">
             <TabsList className="grid w-full grid-cols-2 bg-white">
-              <TabsTrigger value="patients">Recent Patients</TabsTrigger>
-              <TabsTrigger value="alerts">Alerts & Notifications</TabsTrigger>
+              <TabsTrigger value="patients">Недавние пациенты</TabsTrigger>
+              <TabsTrigger value="alerts">Оповещения и уведомления</TabsTrigger>
             </TabsList>
 
             <TabsContent value="patients" className="space-y-6">
@@ -799,9 +799,9 @@ export default function DoctorDashboard() {
                 <CardHeader>
                   <CardTitle className="flex items-center space-x-2">
                     <Users className="h-5 w-5 text-blue-600" />
-                    <span>Recent Patients</span>
+                    <span>Недавние пациенты</span>
                   </CardTitle>
-                  <CardDescription>All patients in the system</CardDescription>
+                  <CardDescription>Все пациенты в системе</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
@@ -809,9 +809,9 @@ export default function DoctorDashboard() {
                       <div className="flex flex-col items-center justify-center py-12 space-y-4">
                         <div className="text-center space-y-1">
                           <Users className="h-12 w-12 mx-auto mb-2 text-gray-300" />
-                          <p className="text-lg font-medium text-gray-700">Loading patient records</p>
+                          <p className="text-lg font-medium text-gray-700">Загрузка записей пациентов</p>
                           <p className="text-sm text-gray-500">
-                            This may take a moment...
+                            Это может занять некоторое время....
                           </p>
                         </div>
                       </div>
@@ -833,16 +833,16 @@ export default function DoctorDashboard() {
                             <div>
                               <p className="font-medium">{patient.name}</p>
                               <p className="text-sm text-gray-600">
-                                {patient.age} yrs, {patient.gender} • {patient.condition}
+                                {patient.age} лет, {patient.gender} • {patient.condition}
                               </p>
                               {patient.allergies.length > 0 && (
-                                <p className="text-sm text-red-600">Allergies: {patient.allergies.join(", ")}</p>
+                                <p className="text-sm text-red-600">Аллергия: {patient.allergies.join(", ")}</p>
                               )}
                             </div>
                           </div>
                           <div className="flex items-center space-x-2">
                             <span className="text-sm text-gray-500">
-                              Last visit: {patient.lastVisit ? new Date(patient.lastVisit).toLocaleDateString() : "N/A"}
+                              Последний визит: {patient.lastVisit ? new Date(patient.lastVisit).toLocaleDateString() : "N/A"}
                             </span>
                             <div className="flex space-x-2 pt-2">
                               <Dialog>
@@ -854,7 +854,7 @@ export default function DoctorDashboard() {
                                     onClick={() => setSelectedPatient(patient)}
                                   >
                                     <FileText className="h-3 w-3 mr-1" />
-                                    View Records
+                                    Просмотр записей
                                   </Button>
                                 </DialogTrigger>
                                 <DialogContent className="w-full max-w-[400px] md:max-w-4xl max-h-[90vh] overflow-y-auto px-4 md:px-6">
@@ -868,28 +868,28 @@ export default function DoctorDashboard() {
                                             .join("")}
                                         </AvatarFallback>
                                       </Avatar>
-                                      <span>{patient.name} - Medical Records</span>
+                                      <span>{patient.name} - Медицинские записи</span>
                                     </DialogTitle>
-                                    <DialogDescription>Complete medical history and current status</DialogDescription>
+                                    <DialogDescription>Полная история болезни и текущий статус</DialogDescription>
                                   </DialogHeader>
 
                                   <Tabs defaultValue="overview" className="w-full">
                                     <TabsList className="grid w-full grid-cols-2">
-                                      <TabsTrigger value="overview">Overview</TabsTrigger>
-                                      <TabsTrigger value="medications">Medications</TabsTrigger>
+                                      <TabsTrigger value="overview">Обзор</TabsTrigger>
+                                      <TabsTrigger value="medications">Лекарства</TabsTrigger>
                                     </TabsList>
 
                                     <TabsContent value="overview" className="space-y-4">
                                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                         <Card>
                                           <CardHeader className="pb-2">
-                                            <CardTitle className="text-sm">Patient Information</CardTitle>
+                                            <CardTitle className="text-sm">Информация для пациентов</CardTitle>
                                           </CardHeader>
                                           <CardContent className="space-y-2">
                                             <div className="flex items-center">
                                               <User className="h-4 w-4 mr-2 text-gray-500" />
                                               <span className="text-sm">
-                                                {patient.age} years, {patient.gender}
+                                                {patient.age} лет, {patient.gender}
                                               </span>
                                             </div>
                                             <div className="flex items-center">
@@ -905,15 +905,15 @@ export default function DoctorDashboard() {
 
                                         <Card>
                                           <CardHeader className="pb-2">
-                                            <CardTitle className="text-sm">Current Status</CardTitle>
+                                            <CardTitle className="text-sm">Текущий статус</CardTitle>
                                           </CardHeader>
                                           <CardContent className="space-y-2">
                                             <div>
-                                              <span className="text-sm text-gray-500">Condition:</span>
+                                              <span className="text-sm text-gray-500">Состояние здоровья:</span>
                                               <p className="font-medium">{patient.condition || "N/A"}</p>
                                             </div>
                                             <div>
-                                              <span className="text-sm text-gray-500">Status:</span>
+                                              <span className="text-sm text-gray-500">Статус:</span>
                                               <Badge className={`ml-2 ${getStatusColor(patient.status)}`}>
                                                 {patient.status}
                                               </Badge>
@@ -921,7 +921,7 @@ export default function DoctorDashboard() {
                                             <div className="flex items-center">
                                               <Clock className="h-4 w-4 mr-2 text-gray-500" />
                                               <span className="text-sm">
-                                                Next:{" "}
+                                                Следующий:{" "}
                                                 {patient.nextAppointment
                                                   ? new Date(patient.nextAppointment).toLocaleDateString()
                                                   : "N/A"}
@@ -933,7 +933,7 @@ export default function DoctorDashboard() {
 
                                       <Card>
                                         <CardHeader className="pb-2">
-                                          <CardTitle className="text-sm">Allergies</CardTitle>
+                                          <CardTitle className="text-sm">Алл</CardTitle>
                                         </CardHeader>
                                         <CardContent>
                                           <div className="flex flex-wrap gap-2">

@@ -254,20 +254,20 @@ export default function DisplayManagement() {
       <Navbar />
       <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-4">
         <div>
-          <h1 className="text-3xl font-bold">Display Management</h1>
+          <h1 className="text-3xl font-bold">Управление экранами</h1>
           <p className="text-gray-600">
-            Manage all {displays.length} hospital display screens
-            {isPending && <span className="ml-2 text-blue-600">• Updating...</span>}
+            Управление всеми {displays.length} экранами отображения больницы  
+            {isPending && <span className="ml-2 text-blue-600">• Обновление...</span>}
           </p>
           <p className="text-sm text-gray-500">
-            Last updated: {lastUpdate.toLocaleTimeString()} • Auto-refresh every 5 seconds
+            Обновлено: {lastUpdate.toLocaleTimeString()} • каждые 5 секунд
           </p>
         </div>
 
         <div className="flex flex-col md:flex-row md:items-center md:space-x-2 space-y-2 md:space-y-0">
           <Button variant="outline" onClick={() => fetchDisplays()} disabled={isPending}>
             <RefreshCw className={`h-4 w-4 mr-2 ${isPending ? "animate-spin" : ""}`} />
-            Refresh
+            Обновить
           </Button>
 
           {displays.length === 0 && (
@@ -281,29 +281,29 @@ export default function DisplayManagement() {
             <DialogTrigger asChild>
               <Button>
                 <Plus className="h-4 w-4 mr-2" />
-                Add Display
+                Добавить экран
               </Button>
             </DialogTrigger>
             <DialogContent className="max-w-xs md:max-w-2xl">
               <DialogHeader>
-                <DialogTitle>Create New Display</DialogTitle>
+                <DialogTitle>Добавить экран</DialogTitle>
               </DialogHeader>
 
               <form action={handleCreateDisplay} className="space-y-4">
                 <div>
-                  <Label htmlFor="create-location">Location</Label>
+                  <Label htmlFor="create-location">Локация</Label>
                   <Input
                     id="create-location"
                     name="location"
                     value={createForm.location}
                     onChange={(e) => setCreateForm({ ...createForm, location: e.target.value })}
-                    placeholder="Enter display location"
+                    placeholder="Введите локацию"
                     required
                   />
                 </div>
 
                 <div>
-                  <Label htmlFor="create-content">Content Type</Label>
+                  <Label htmlFor="create-content">Контент</Label>
                   <Select
                     name="content"
                     value={createForm.content}
@@ -324,7 +324,7 @@ export default function DisplayManagement() {
 
                 {isDepartmentSpecific(createForm.content) && (
                   <div>
-                    <Label htmlFor="create-department">Department</Label>
+                    <Label htmlFor="create-department">Отделение</Label>
                     <Select
                       value={createForm.departmentId}
                       onValueChange={(value) => setCreateForm({ ...createForm, departmentId: value })}
@@ -345,7 +345,7 @@ export default function DisplayManagement() {
                 )}
 
                 <div>
-                  <Label htmlFor="create-status">Status</Label>
+                  <Label htmlFor="create-status">Статус</Label>
                   <Select
                     name="status"
                     value={createForm.status}
@@ -366,10 +366,10 @@ export default function DisplayManagement() {
 
                 <div className="flex justify-end space-x-2">
                   <Button type="button" variant="outline" onClick={() => setIsCreateDialogOpen(false)}>
-                    Cancel
+                    Отменить
                   </Button>
                   <Button type="submit" disabled={isPending}>
-                    {isPending ? "Creating..." : "Create Display"}
+                    {isPending ? "Создание..." : "Создать"}
                   </Button>
                 </div>
               </form>
@@ -383,7 +383,7 @@ export default function DisplayManagement() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Displays</p>
+                <p className="text-sm font-medium text-gray-600">Всего экранов</p>
                 <p className="text-3xl font-bold">{displays.length}</p>
               </div>
               <Monitor className="h-8 w-8 text-blue-600" />
@@ -394,7 +394,7 @@ export default function DisplayManagement() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Online</p>
+                <p className="text-sm font-medium text-gray-600">В сети</p>
                 <p className="text-3xl font-bold text-green-600">{onlineDisplays}</p>
               </div>
               <div className="h-8 w-8 bg-green-500 rounded-full"></div>
@@ -405,7 +405,7 @@ export default function DisplayManagement() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Offline</p>
+                <p className="text-sm font-medium text-gray-600">Не в сети</p>
                 <p className="text-3xl font-bold text-red-600">{offlineDisplays}</p>
               </div>
               <div className="h-8 w-8 bg-red-500 rounded-full"></div>
@@ -416,7 +416,7 @@ export default function DisplayManagement() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Warning</p>
+                <p className="text-sm font-medium text-gray-600">Ошибка</p>
                 <p className="text-3xl font-bold text-yellow-600">{warningDisplays}</p>
               </div>
               <div className="h-8 w-8 bg-yellow-500 rounded-full"></div>
@@ -446,23 +446,23 @@ export default function DisplayManagement() {
             </CardHeader>
             <CardContent className="space-y-3">
               <div>
-                <p className="text-sm font-medium">Content Type</p>
+                <p className="text-sm font-medium">Тип контента</p>
                 <p className="text-sm text-gray-600">{display.content}</p>
                 {display.config?.departmentId && (
                   <p className="text-xs text-blue-600">
-                    Department:{" "}
+                    Отделение:{" "}
                     {departments.find((d) => d.id === display.config.departmentId)?.name || display.config.departmentId}
                   </p>
                 )}
               </div>
               <div>
-                <p className="text-sm font-medium">Last Update</p>
+                <p className="text-sm font-medium">Обновлен</p>
                 <p className="text-sm text-gray-600">{new Date(display.lastUpdate).toLocaleString()}</p>
               </div>
               <div className="flex space-x-2">
                 <Button size="sm" variant="outline" onClick={() => handleEditDisplay(display)} className="flex-1">
                   <Edit className="h-4 w-4 mr-1" />
-                  Edit
+                  Редактировать
                 </Button>
                 <Button
                   size="sm"
@@ -481,11 +481,11 @@ export default function DisplayManagement() {
       <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
         <DialogContent className="max-w-xs md:max-w-2xl">
           <DialogHeader>
-            <DialogTitle>Edit Display: {selectedDisplay?.location}</DialogTitle>
+            <DialogTitle>Редактировать: {selectedDisplay?.location}</DialogTitle>
           </DialogHeader>
           <form action={handleUpdateDisplay} className="space-y-4">
             <div>
-              <Label htmlFor="edit-location">Location</Label>
+              <Label htmlFor="edit-location">Локация</Label>
               <Input
                 id="edit-location"
                 name="location"
@@ -495,7 +495,7 @@ export default function DisplayManagement() {
               />
             </div>
             <div>
-              <Label htmlFor="edit-content">Content Type</Label>
+              <Label htmlFor="edit-content">Тип контента</Label>
               <Select
                 name="content"
                 value={editForm.content}
@@ -521,7 +521,7 @@ export default function DisplayManagement() {
             </div>
             {isDepartmentSpecific(editForm.content) && (
               <div>
-                <Label htmlFor="edit-department">Department</Label>
+                <Label htmlFor="edit-department">Отделение</Label>
                 <Select
                   value={editForm.departmentId}
                   onValueChange={(value) => setEditForm({ ...editForm, departmentId: value })}
@@ -541,7 +541,7 @@ export default function DisplayManagement() {
               </div>
             )}
             <div>
-              <Label htmlFor="edit-status">Status</Label>
+              <Label htmlFor="edit-status">Статус</Label>
               <Select
                 name="status"
                 value={editForm.status}
@@ -561,10 +561,10 @@ export default function DisplayManagement() {
             </div>
             <div className="flex justify-end space-x-2">
               <Button type="button" variant="outline" onClick={() => setIsEditDialogOpen(false)}>
-                Cancel
+                Отменить
               </Button>
               <Button type="submit" disabled={isPending}>
-                {isPending ? "Updating..." : "Update Display"}
+                {isPending ? "Updating..." : "Обновить"}
               </Button>
             </div>
           </form>

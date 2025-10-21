@@ -147,7 +147,7 @@ export default function HomePage() {
                 <div className="bg-black p-2 rounded-md">
                   <Image src="/logo.png" alt="InUnity Logo" width={24} height={24} className="invert" />
                 </div>
-                <p className="text-md md:text-2xl font-bold">UDAL - Wenlock Hospital</p>
+                <p className="text-md md:text-2xl font-bold">ЖЕЛЕЗОДОРОЖНАЯ БОЛЬНИЦА</p>
               </Link>
             </div>
 
@@ -156,7 +156,7 @@ export default function HomePage() {
                 href="/login"
                 className="bg-blue-600 text-sm text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
               >
-                Staff Login
+                Вход в систему
               </Link>
             </nav>
           </div>
@@ -166,10 +166,9 @@ export default function HomePage() {
       <main className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-8">
         <section className="text-center mb-12">
           <div className="max-w-3xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Welcome to our Patient Portal</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Добро пожаловать на наш портал для пациентов</h2>
             <p className="text-lg text-gray-600 mb-8">
-              Access your medical records, view appointments, and manage your healthcare journey with our patient
-              portal.
+              Получайте доступ к своим медицинским картам, просматривайте записи на прием и управляйте своим лечением с помощью нашего портала для пациентов.
             </p>
           </div>
         </section>
@@ -179,24 +178,24 @@ export default function HomePage() {
             <CardHeader className="text-center">
               <CardTitle className="flex items-center justify-center space-x-2">
                 <Search className="h-5 w-5 text-blue-600" />
-                <span>Patient Portal Access</span>
+                <span>Доступ к порталу пациента</span>
               </CardTitle>
-              <CardDescription>Enter your patient ID to access your medical records and information</CardDescription>
+              <CardDescription>Введите ID пациента, чтобы получить доступ к вашим медицинским записям и информации.</CardDescription>
             </CardHeader>
             <CardContent>
               <form onSubmit={handlePatientSearch} className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="patientId">Patient ID</Label>
+                  <Label htmlFor="patientId">ID Пациента</Label>
                   <div className="flex space-x-2">
                     <Input
                       id="patientId"
-                      placeholder="Enter your patient ID (e.g., P001)"
+                      placeholder="Введите ID"
                       value={patientId}
                       onChange={(e) => setPatientId(e.target.value)}
                       className="flex-1"
                     />
                     <Button type="submit" disabled={loading} className="bg-blue-600 hover:bg-blue-700">
-                      {loading ? "Searching..." : "Search"}
+                      {loading ? "Searching..." : "Поиск"}
                     </Button>
                   </div>
                   {patientId && !patient && searchAttempted && (
@@ -336,7 +335,7 @@ export default function HomePage() {
                               <div key={index} className="p-4 bg-gray-50 rounded-lg border">
                                 <div className="flex items-center justify-between mb-2">
                                   <h4 className="font-medium text-gray-900">{medication.name}</h4>
-                                  <Badge variant="outline">Active</Badge>
+                                  <Badge variant="outline">Активный</Badge>
                                 </div>
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-2 text-sm text-gray-600">
                                   <div>
@@ -393,75 +392,7 @@ export default function HomePage() {
           </section>
         )}
 
-        <section className="mb-8">
-          <Card className="max-w-4xl mx-auto bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200">
-            <CardHeader>
-              <CardTitle className="flex items-center space-x-2 text-blue-800">
-                <Info className="h-5 w-5" />
-                <span>Demo Patient IDs - Try These!</span>
-              </CardTitle>
-              <CardDescription className="text-blue-600">
-                Click on any patient ID below to automatically search and view their medical records
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {DEMO_PATIENT_IDS.map((demoPatient) => (
-                  <div
-                    key={demoPatient.id}
-                    className="bg-white rounded-lg border border-blue-200 p-4 hover:shadow-md transition-all cursor-pointer group"
-                    onClick={() => quickSearch(demoPatient.id)}
-                  >
-                    <div className="flex items-center justify-between mb-2">
-                      <div className="flex items-center space-x-2">
-                        <Badge variant="outline" className="bg-blue-100 text-blue-800 border-blue-300">
-                          {demoPatient.id}
-                        </Badge>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          className="h-6 w-6 p-0 opacity-0 group-hover:opacity-100 transition-opacity"
-                          onClick={(e) => {
-                            e.stopPropagation()
-                            copyPatientId(demoPatient.id)
-                          }}
-                        >
-                          {copiedId === demoPatient.id ? (
-                            <CheckCircle className="h-3 w-3 text-green-600" />
-                          ) : (
-                            <Copy className="h-3 w-3 text-gray-500" />
-                          )}
-                        </Button>
-                      </div>
-                      <Eye className="h-4 w-4 text-gray-400 group-hover:text-blue-600 transition-colors" />
-                    </div>
-                    <div>
-                      <p className="font-medium text-gray-900">{demoPatient.name}</p>
-                      <p className="text-sm text-gray-600">{demoPatient.condition}</p>
-                      <div className="items-center justify-between mt-2 flex">
-                        <Badge className={`text-xs ${getStatusColor(demoPatient.status)}`}>{demoPatient.status}</Badge>
-                        <span className="text-xs text-blue-600 group-hover:text-blue-800">Click to view →</span>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <div className="mt-4 p-3 bg-blue-100 rounded-lg">
-                <div className="flex items-start space-x-2">
-                  <Info className="h-4 w-4 text-blue-600 mt-0.5 flex-shrink-0" />
-                  <div className="text-sm text-blue-800">
-                    <p className="font-medium mb-1">How to use:</p>
-                    <ul className="space-y-1 text-blue-700">
-                      <li>• Click any patient card above to automatically search</li>
-                      <li>• Or copy a Patient ID and paste it in the search box below</li>
-                      <li>• You can also manually type any Patient ID (format: P001, P002, etc.)</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </section>
+
       </main>
     </div>
   )

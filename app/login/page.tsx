@@ -180,8 +180,8 @@ export default function LoginPage() {
               <Image src="/logo.png" alt="inunity Logo" width={24} height={24} className="invert" />
             </div>
           </div>
-          <CardTitle className="text-2xl font-bold">UDAL - Wenlock Hospital</CardTitle>
-          <CardDescription>Sign in to access the hospital management system</CardDescription>
+          <CardTitle className="text-2xl font-bold">ЖЕЛЕЗОДОРОЖНАЯ БОЛЬНИЦА</CardTitle>
+          <CardDescription>Войдите, чтобы получить доступ к системе управления больницей</CardDescription>
         </CardHeader>
 
         <CardContent>
@@ -194,27 +194,26 @@ export default function LoginPage() {
             )}
 
             <div className="space-y-2">
-              <Label htmlFor="role">Role</Label>
+              <Label htmlFor="role">Роль</Label>
               <Select value={formData.role} onValueChange={handleRoleChange}>
                 <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Select your role" />
+                  <SelectValue placeholder="Выберите роль" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="admin">Administrator</SelectItem>
-                  <SelectItem value="doctor">Doctor</SelectItem>
-                  <SelectItem value="nurse">Nurse</SelectItem>
-                  <SelectItem value="technician">Technician</SelectItem>
-                  <SelectItem value="pharmacist">Pharmacist</SelectItem>
+                  <SelectItem value="admin">Администратор</SelectItem>
+                  <SelectItem value="doctor">Доктор</SelectItem>
+                  <SelectItem value="nurse">Медсестра</SelectItem>
+                  <SelectItem value="pharmacist">Фармацевт</SelectItem>
                 </SelectContent>
               </Select>
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="username">Username</Label>
+              <Label htmlFor="username">Логин</Label>
               <Input
                 id="username"
                 type="text"
-                placeholder="Enter your username"
+                placeholder="Введите логин"
                 value={formData.username}
                 onChange={(e) => setFormData({ ...formData, username: e.target.value })}
                 required
@@ -223,12 +222,12 @@ export default function LoginPage() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
+              <Label htmlFor="password">Пароль</Label>
               <div className="relative">
                 <Input
                   id="password"
                   type={showPassword ? "text" : "password"}
-                  placeholder="Enter your password"
+                  placeholder="Введите пароль"
                   value={formData.password}
                   onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                   required

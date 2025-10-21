@@ -116,9 +116,9 @@ export async function getPrescriptions(): Promise<PrescriptionWithItems[]> {
 }
 
 function getStockStatus(stock: number, reorderLevel: number): string {
-    if (stock <= reorderLevel * 0.5) return "critical"
-    if (stock <= reorderLevel) return "low"
-    return "available"
+    if (stock <= reorderLevel * 0.5) return "критический"
+    if (stock <= reorderLevel) return "мало"
+    return "доступен"
 }
 
 export async function addDrugToInventory(drugData: {

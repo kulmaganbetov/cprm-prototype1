@@ -123,18 +123,18 @@ export default function InventoryClient({ inventory }: InventoryClientProps) {
                     <div className="flex items-center justify-between">
                         <CardTitle className="flex items-center space-x-2">
                             <Pill className="h-5 w-5 text-blue-600" />
-                            <span>Drug Inventory</span>
+                            <span>Инвентарь препаратов</span>
                         </CardTitle>
                         <Button onClick={() => setIsAddDialogOpen(true)}>
                             <Plus className="mr-2 h-4 w-4" />
-                            Add New Drug
+                            Добавить новый препарат
                         </Button>
                     </div>
-                    <CardDescription>Current stock levels across all pharmacy units</CardDescription>
+                    <CardDescription>Текущие запасы во всех подразделениях</CardDescription>
                     <div className="relative mt-2">
                         <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
                         <Input
-                            placeholder="Search by name or category..."
+                            placeholder="Поиск по имени или категории..."
                             className="pl-10"
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
@@ -144,7 +144,7 @@ export default function InventoryClient({ inventory }: InventoryClientProps) {
                 <CardContent>
                     <div className="space-y-4">
                         {filteredInventory.length === 0 ? (
-                            <div className="text-center py-8 text-gray-500">No drugs found matching your search criteria.</div>
+                            <div className="text-center py-8 text-gray-500">Препаратов, соответствующих вашим критериям поиска, не найдено.</div>
                         ) : (
                             filteredInventory.map((drug) => (
                                 <div key={drug.id} className="p-4 border rounded-lg bg-white">
@@ -157,8 +157,8 @@ export default function InventoryClient({ inventory }: InventoryClientProps) {
                                     </div>
                                     <div className="space-y-2">
                                         <div className="flex justify-between text-sm">
-                                            <span>Current Stock: {drug.currentStock} units</span>
-                                            <span>Min Required: {drug.minStock} units</span>
+                                            <span>Текущий запас: {drug.currentStock} шт</span>
+                                            <span>Минимальный требуемый: {drug.minStock} шт</span>
                                         </div>
                                         <div className="w-full bg-gray-200 rounded-full h-2.5">
                                             <div
@@ -174,12 +174,12 @@ export default function InventoryClient({ inventory }: InventoryClientProps) {
                                             ></div>
                                         </div>
                                         <div className="flex justify-between text-xs text-gray-500">
-                                            <span>Location: {drug.location || "Main Pharmacy"}</span>
-                                            <span>Last Updated: {new Date(drug.updatedAt).toLocaleDateString()}</span>
+                                            <span>Локация: {drug.location || "Main Pharmacy"}</span>
+                                            <span>Обновлено: {new Date(drug.updatedAt).toLocaleDateString()}</span>
                                         </div>
                                         {drug.expiryDate && (
                                             <div className="text-xs text-gray-500">
-                                                Expiry: {new Date(drug.expiryDate).toLocaleDateString()}
+                                                Срок годности: {new Date(drug.expiryDate).toLocaleDateString()}
                                             </div>
                                         )}
                                     </div>
@@ -194,7 +194,7 @@ export default function InventoryClient({ inventory }: InventoryClientProps) {
                                             }}
                                         >
                                             <Edit className="h-3 w-3 mr-1" />
-                                            Edit
+                                            Редактировать
                                         </Button>
                                     </div>
                                 </div>
@@ -207,22 +207,22 @@ export default function InventoryClient({ inventory }: InventoryClientProps) {
             <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
                 <DialogContent className="md:max-w-[500px]">
                     <DialogHeader>
-                        <DialogTitle>Add New Drug</DialogTitle>
-                        <DialogDescription>Enter the details of the new drug to add to inventory.</DialogDescription>
+                        <DialogTitle>Добавить новый препарат</DialogTitle>
+                        <DialogDescription>Введите данные о новом препарате для добавления в инвентарь.</DialogDescription>
                     </DialogHeader>
                     <div className="grid gap-4 py-4">
                         <div className="grid grid-cols-1 gap-2">
-                            <Label htmlFor="drugName">Drug Name</Label>
+                            <Label htmlFor="drugName">Имя препарата</Label>
                             <Input
                                 id="drugName"
                                 value={newDrug.drugName}
                                 onChange={(e) => setNewDrug({ ...newDrug, drugName: e.target.value })}
-                                placeholder="Enter drug name"
+                                placeholder="Введите имя"
                             />
                         </div>
                         <div className="grid grid-cols-2 gap-4">
                             <div>
-                                <Label htmlFor="currentStock">Current Stock</Label>
+                                <Label htmlFor="currentStock">Текущий запас</Label>
                                 <Input
                                     id="currentStock"
                                     type="number"
@@ -231,7 +231,7 @@ export default function InventoryClient({ inventory }: InventoryClientProps) {
                                 />
                             </div>
                             <div>
-                                <Label htmlFor="minStock">Minimum Stock</Label>
+                                <Label htmlFor="minStock">Минимум запас</Label>
                                 <Input
                                     id="minStock"
                                     type="number"
@@ -242,27 +242,27 @@ export default function InventoryClient({ inventory }: InventoryClientProps) {
                         </div>
                         <div className="grid grid-cols-2 gap-4">
                             <div>
-                                <Label htmlFor="category">Category</Label>
+                                <Label htmlFor="category">Категория</Label>
                                 <Select value={newDrug.category} onValueChange={(value) => setNewDrug({ ...newDrug, category: value })}>
                                     <SelectTrigger id="category">
                                         <SelectValue placeholder="Select category" />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        <SelectItem value="General">General</SelectItem>
-                                        <SelectItem value="Antibiotics">Antibiotics</SelectItem>
-                                        <SelectItem value="Analgesics">Analgesics</SelectItem>
-                                        <SelectItem value="Cardiac">Cardiac</SelectItem>
-                                        <SelectItem value="Respiratory">Respiratory</SelectItem>
-                                        <SelectItem value="Gastrointestinal">Gastrointestinal</SelectItem>
-                                        <SelectItem value="Neurological">Neurological</SelectItem>
-                                        <SelectItem value="Psychiatric">Psychiatric</SelectItem>
-                                        <SelectItem value="Endocrine">Endocrine</SelectItem>
-                                        <SelectItem value="Other">Other</SelectItem>
+                                        <SelectItem value="General">Общий</SelectItem>
+                                        <SelectItem value="Antibiotics">Антибиотики</SelectItem>
+                                        <SelectItem value="Analgesics">Анальгетики</SelectItem>
+                                        <SelectItem value="Cardiac">Сердечный</SelectItem>
+                                        <SelectItem value="Respiratory">Респираторный</SelectItem>
+                                        <SelectItem value="Gastrointestinal">Желудочно-кишечный</SelectItem>
+                                        <SelectItem value="Neurological">Неврологический</SelectItem>
+                                        <SelectItem value="Psychiatric">Психиатрический</SelectItem>
+                                        <SelectItem value="Endocrine">Эндокринный</SelectItem>
+                                        <SelectItem value="Other">Другие</SelectItem>
                                     </SelectContent>
                                 </Select>
                             </div>
                             <div>
-                                <Label htmlFor="location">Location</Label>
+                                <Label htmlFor="location">Локация</Label>
                                 <Input
                                     id="location"
                                     value={newDrug.location}
@@ -272,7 +272,7 @@ export default function InventoryClient({ inventory }: InventoryClientProps) {
                         </div>
                         <div className="grid grid-cols-2 gap-4">
                             <div>
-                                <Label htmlFor="batchNumber">Batch Number</Label>
+                                <Label htmlFor="batchNumber">Номер партии</Label>
                                 <Input
                                     id="batchNumber"
                                     value={newDrug.batchNumber}
@@ -280,7 +280,7 @@ export default function InventoryClient({ inventory }: InventoryClientProps) {
                                 />
                             </div>
                             <div>
-                                <Label htmlFor="expiryDate">Expiry Date</Label>
+                                <Label htmlFor="expiryDate">Срок годности</Label>
                                 <Input
                                     id="expiryDate"
                                     type="date"
@@ -292,9 +292,9 @@ export default function InventoryClient({ inventory }: InventoryClientProps) {
                     </div>
                     <DialogFooter>
                         <Button variant="outline" onClick={() => setIsAddDialogOpen(false)}>
-                            Cancel
+                            Отменить
                         </Button>
-                        <Button onClick={handleAddDrug}>Add Drug</Button>
+                        <Button onClick={handleAddDrug}>Добавить препарат</Button>
                     </DialogFooter>
                 </DialogContent>
             </Dialog>
@@ -302,13 +302,13 @@ export default function InventoryClient({ inventory }: InventoryClientProps) {
             <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
                 <DialogContent className="md:max-w-[500px]">
                     <DialogHeader>
-                        <DialogTitle>Edit Drug</DialogTitle>
-                        <DialogDescription>Update the details of {editDrug?.drugName}.</DialogDescription>
+                        <DialogTitle>Изменить</DialogTitle>
+                        <DialogDescription>Обновить детали {editDrug?.drugName}.</DialogDescription>
                     </DialogHeader>
                     {editDrug && (
                         <div className="grid gap-4 py-4">
                             <div className="grid grid-cols-1 gap-2">
-                                <Label htmlFor="editDrugName">Drug Name</Label>
+                                <Label htmlFor="editDrugName">Имя препарата</Label>
                                 <Input
                                     id="editDrugName"
                                     value={editDrug.drugName}
@@ -317,7 +317,7 @@ export default function InventoryClient({ inventory }: InventoryClientProps) {
                             </div>
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                    <Label htmlFor="editCurrentStock">Current Stock</Label>
+                                    <Label htmlFor="editCurrentStock">Текущий запас</Label>
                                     <Input
                                         id="editCurrentStock"
                                         type="number"
@@ -326,7 +326,7 @@ export default function InventoryClient({ inventory }: InventoryClientProps) {
                                     />
                                 </div>
                                 <div>
-                                    <Label htmlFor="editMinStock">Minimum Stock</Label>
+                                    <Label htmlFor="editMinStock">Минимум остаток</Label>
                                     <Input
                                         id="editMinStock"
                                         type="number"
@@ -337,30 +337,30 @@ export default function InventoryClient({ inventory }: InventoryClientProps) {
                             </div>
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                    <Label htmlFor="editCategory">Category</Label>
+                                    <Label htmlFor="editCategory">Категория</Label>
                                     <Select
                                         value={editDrug.category}
                                         onValueChange={(value) => setEditDrug({ ...editDrug, category: value })}
                                     >
                                         <SelectTrigger id="editCategory">
-                                            <SelectValue placeholder="Select category" />
+                                            <SelectValue placeholder="Выберите категорию" />
                                         </SelectTrigger>
                                         <SelectContent>
-                                            <SelectItem value="General">General</SelectItem>
-                                            <SelectItem value="Antibiotics">Antibiotics</SelectItem>
-                                            <SelectItem value="Analgesics">Analgesics</SelectItem>
-                                            <SelectItem value="Cardiac">Cardiac</SelectItem>
-                                            <SelectItem value="Respiratory">Respiratory</SelectItem>
-                                            <SelectItem value="Gastrointestinal">Gastrointestinal</SelectItem>
-                                            <SelectItem value="Neurological">Neurological</SelectItem>
-                                            <SelectItem value="Psychiatric">Psychiatric</SelectItem>
-                                            <SelectItem value="Endocrine">Endocrine</SelectItem>
-                                            <SelectItem value="Other">Other</SelectItem>
+                                            <SelectItem value="Общий">Общий</SelectItem>
+                                            <SelectItem value="Антибиотики">Антибиотики</SelectItem>
+                                            <SelectItem value="Анальгетики">Анальгетики</SelectItem>
+                                            <SelectItem value="Сердечный">Сердечный</SelectItem>
+                                            <SelectItem value="Респираторный">Респираторный</SelectItem>
+                                            <SelectItem value="Желудочно-кишечный">Желудочно-кишечный</SelectItem>
+                                            <SelectItem value="Неврологический">Неврологический</SelectItem>
+                                            <SelectItem value="Психиатрический">Психиатрический</SelectItem>
+                                            <SelectItem value="Эндокринный">Эндокринный</SelectItem>
+                                            <SelectItem value="Другие">Другие</SelectItem>
                                         </SelectContent>
                                     </Select>
                                 </div>
                                 <div>
-                                    <Label htmlFor="editLocation">Location</Label>
+                                    <Label htmlFor="editLocation">Локация</Label>
                                     <Input
                                         id="editLocation"
                                         value={editDrug.location || ""}
@@ -370,7 +370,7 @@ export default function InventoryClient({ inventory }: InventoryClientProps) {
                             </div>
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                    <Label htmlFor="editBatchNumber">Batch Number</Label>
+                                    <Label htmlFor="editBatchNumber">Номер партии</Label>
                                     <Input
                                         id="editBatchNumber"
                                         value={editDrug.batchNumber || ""}
@@ -378,7 +378,7 @@ export default function InventoryClient({ inventory }: InventoryClientProps) {
                                     />
                                 </div>
                                 <div>
-                                    <Label htmlFor="editExpiryDate">Expiry Date</Label>
+                                    <Label htmlFor="editExpiryDate">Срок годности</Label>
                                     <Input
                                         id="editExpiryDate"
                                         type="date"
@@ -393,9 +393,9 @@ export default function InventoryClient({ inventory }: InventoryClientProps) {
                     )}
                     <DialogFooter>
                         <Button variant="outline" onClick={() => setIsEditDialogOpen(false)}>
-                            Cancel
+                            Отменить
                         </Button>
-                        <Button onClick={handleEditDrug}>Update Drug</Button>
+                        <Button onClick={handleEditDrug}>Обновить</Button>
                     </DialogFooter>
                 </DialogContent>
             </Dialog>
