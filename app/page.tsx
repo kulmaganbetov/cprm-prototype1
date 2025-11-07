@@ -6,7 +6,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import {
@@ -19,10 +18,6 @@ import {
   Pill,
   Activity,
   AlertCircle,
-  Copy,
-  CheckCircle,
-  Info,
-  Eye,
 } from "lucide-react"
 import { useToast } from "@/hooks/use-toast"
 import { getPatientByIdAction } from "@/lib/patient-actions"
@@ -31,41 +26,26 @@ import type { PatientData } from "@/lib/doctor-service"
 import Link from "next/link"
 import Image from "next/image"
 
-const DEMO_PATIENT_IDS = [
-  {
-    id: "cmbrofpyb0000m2fkls3bxlsz",
-    name: "Gauresh G Pai",
-    condition: "Hypertension",
-    status: "Active",
-  },
-  {
-    id: "cmbseeoyn0000m2jc0wcbehbe",
-    name: "Hrithik",
-    condition: "Pneumonia",
-    status: "Active",
-  },
-  {
-    id: "pat_001",
-    name: "Rajesh Kumar",
-    condition: "Diabetes Type 2",
-    status: "Active",
-  },
-]
+// --- Слайдер ---
+import { Swiper, SwiperSlide } from "swiper/react"
+import { Autoplay, Pagination } from "swiper/modules"
+import "swiper/css"
+import "swiper/css/pagination"
+// ------------------------------
 
 export default function HomePage() {
   const [patientId, setPatientId] = useState("")
   const [patient, setPatient] = useState<PatientData | null>(null)
   const [loading, setLoading] = useState(false)
   const [searchAttempted, setSearchAttempted] = useState(false)
-  const [copiedId, setCopiedId] = useState<string | null>(null)
   const { toast } = useToast()
 
   const handlePatientSearch = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!patientId.trim()) {
       toast({
-        title: "Error",
-        description: "Please enter a patient ID",
+        title: "Ошибка",
+        description: "Введите ID пациента",
         variant: "destructive",
       })
       return
@@ -77,24 +57,20 @@ export default function HomePage() {
       const result = await getPatientByIdAction(patientId.trim())
       if (result.success && result.data) {
         setPatient(result.data)
-        toast({
-          title: "Patient Found",
-          description: `Welcome, ${result.data.name}`,
-        })
+        toast({ title: "Пациент найден", description: `Добро пожаловать, ${result.data.name}` })
       } else {
         setPatient(null)
         toast({
-          title: "Patient Not Found",
-          description: "Please check your patient ID and try again. Try using one of the demo IDs below.",
+          title: "Не найдено",
+          description: "Проверьте ID и попробуйте снова",
           variant: "destructive",
         })
       }
-    } catch (error) {
-      console.error("Error searching patient:", error)
+    } catch {
       setPatient(null)
       toast({
-        title: "Error",
-        description: "Failed to search for patient",
+        title: "Ошибка",
+        description: "Ошибка при поиске пациента",
         variant: "destructive",
       })
     } finally {
@@ -102,296 +78,189 @@ export default function HomePage() {
     }
   }
 
-  const clearSearch = () => {
-    setPatientId("")
-    setPatient(null)
-    setSearchAttempted(false)
-  }
-
-  const copyPatientId = async (id: string) => {
-    try {
-      await navigator.clipboard.writeText(id)
-      setCopiedId(id)
-      setPatientId(id)
-      toast({
-        title: "Patient ID Copied",
-        description: `${id} has been copied and filled in the search box`,
-      })
-      setTimeout(() => setCopiedId(null), 2000)
-    } catch (error) {
-      toast({
-        title: "Copy Failed",
-        description: "Could not copy patient ID",
-        variant: "destructive",
-      })
-    }
-  }
-
-  const quickSearch = (id: string) => {
-    setPatientId(id)
-    setTimeout(() => {
-      const form = document.querySelector("form")
-      if (form) {
-        form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }))
-      }
-    }, 100)
-  }
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50">
-      <header className="bg-white shadow-sm border-b">
+    <div
+      className="min-h-screen bg-gradient-to-br from-[#e0f2fe] via-white to-[#d1fae5]"
+      style={{
+        backgroundImage:
+          "url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 320%22><path fill=%22%23bbf7d0%22 fill-opacity=%220.35%22 d=%22M0,160L80,149.3C160,139,320,117,480,112C640,107,800,117,960,133.3C1120,149,1280,171,1360,181.3L1440,192L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z%22></path></svg>')",
+        backgroundRepeat: "no-repeat",
+        backgroundSize: "cover",
+      }}
+    >
+      {/* --- Хедер --- */}
+      <header className="bg-white/90 backdrop-blur-sm border-b">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <div className="flex justify-between items-center py-4">
             <div className="flex items-center space-x-3">
               <Link href="/" className="flex items-center space-x-3">
-                <div className="bg-black p-2 rounded-md">
-                  <Image src="/logo.png" alt="InUnity Logo" width={24} height={24} className="invert" />
+                <div>
+                  <Image src="/logo.jpg" alt="Logo" width={56} height={56}/>
                 </div>
-                <p className="text-md md:text-2xl font-bold">ЖЕЛЕЗОДОРОЖНАЯ БОЛЬНИЦА</p>
+                <p className="text-md md:text-xl font-bold">
+                  АИС КЖБ
+                </p>
               </Link>
             </div>
-
-            <nav className="flex space-x-6">
-              <Link
-                href="/login"
-                className="bg-blue-600 text-sm text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
-              >
-                Вход в систему
-              </Link>
-            </nav>
+            <Link
+              href="/login"
+              className="bg-blue-600 text-sm text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+            >
+              Вход в систему
+            </Link>
           </div>
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-8">
-        <section className="text-center mb-12">
-          <div className="max-w-3xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Добро пожаловать на наш портал для пациентов</h2>
-            <p className="text-lg text-gray-600 mb-8">
-              Получайте доступ к своим медицинским картам, просматривайте записи на прием и управляйте своим лечением с помощью нашего портала для пациентов.
-            </p>
+      {/* --- Основной контент --- */}
+      <main className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-12">
+{/* --- Приветствие --- */}
+<section className="relative overflow-hidden text-center mb-16 bg-gradient-to-br from-blue-100 via-white to-teal-50 rounded-3xl p-12 shadow-xl border border-blue-100">
+  {/* Полупрозрачный декоративный фон */}
+  <div className="absolute inset-0 opacity-20 bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 320%22><path fill=%22%2300bfa6%22 fill-opacity=%220.3%22 d=%22M0,256L60,224C120,192,240,128,360,112C480,96,600,128,720,165.3C840,203,960,245,1080,229.3C1200,213,1320,139,1380,101.3L1440,64L1440,0L1380,0C1320,0,1200,0,1080,0C960,0,840,0,720,0C600,0,480,0,360,0C240,0,120,0,60,0L0,0Z%22></path></svg>')] bg-no-repeat bg-cover" />
+
+  <div className="relative z-10">
+    <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4 leading-tight">
+      Портал пациентов{" "}
+      <span className="text-blue-700">Кокшетауской железнодорожной больницы</span>
+    </h2>
+    <p className="text-lg md:text-xl text-gray-700 max-w-2xl mx-auto mb-8">
+      Быстрый доступ к вашим медицинским данным, записям и истории лечения — теперь онлайн, удобно и безопасно.
+    </p>
+
+    {/* Кнопка перехода */}
+    <Link href="/login">
+      <Button className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 text-lg rounded-lg shadow-md transition-transform hover:scale-105">
+        Перейти в личный кабинет
+      </Button>
+    </Link>
+  </div>
+</section>
+
+
+        {/* --- Слайдер фото клиники --- */}
+        <section className="mb-16">
+          <Swiper
+            modules={[Autoplay, Pagination]}
+            autoplay={{ delay: 3000 }}
+            pagination={{ clickable: true }}
+            spaceBetween={20}
+            slidesPerView={3}
+            breakpoints={{
+              320: { slidesPerView: 1 },
+              640: { slidesPerView: 2 },
+              1024: { slidesPerView: 3 },
+            }}
+          >
+            {["1.png", "2.png", "3.png", "4.png", "5.png", "6.png"].map((img, i) => (
+              <SwiperSlide key={i}>
+                <Card className="overflow-hidden rounded-2xl shadow-md">
+                  <CardContent className="p-0">
+                    <Image
+                      src={`/clinic/${img}`}
+                      alt={`Clinic photo ${i + 1}`}
+                      width={600}
+                      height={400}
+                      className="w-full h-64 object-cover"
+                    />
+                  </CardContent>
+                </Card>
+              </SwiperSlide>
+            ))}
+          </Swiper>
+        </section>
+
+        {/* --- Направления --- */}
+        <section className="mb-16 text-center">
+          <h3 className="text-2xl font-bold mb-8 text-gray-800">Наши направления</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[
+              { title: "Терапия", icon: "💊", desc: "Профессиональная помощь при любых заболеваниях" },
+              { title: "Кардиология", icon: "❤️", desc: "Диагностика и лечение сердечно-сосудистых болезней" },
+              { title: "Лаборатория", icon: "🧪", desc: "Современные анализы и точные результаты" },
+            ].map((item, i) => (
+              <div key={i} className="bg-white/80 backdrop-blur-sm p-6 rounded-2xl shadow-md">
+                <div className="text-4xl mb-3">{item.icon}</div>
+                <h4 className="text-lg font-semibold mb-2">{item.title}</h4>
+                <p className="text-gray-600 text-sm">{item.desc}</p>
+              </div>
+            ))}
           </div>
         </section>
 
-        <section className="mb-12">
-          <Card className="max-w-2xl mx-auto">
-            <CardHeader className="text-center">
-              <CardTitle className="flex items-center justify-center space-x-2">
-                <Search className="h-5 w-5 text-blue-600" />
-                <span>Доступ к порталу пациента</span>
-              </CardTitle>
-              <CardDescription>Введите ID пациента, чтобы получить доступ к вашим медицинским записям и информации.</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <form onSubmit={handlePatientSearch} className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="patientId">ID Пациента</Label>
-                  <div className="flex space-x-2">
-                    <Input
-                      id="patientId"
-                      placeholder="Введите ID"
-                      value={patientId}
-                      onChange={(e) => setPatientId(e.target.value)}
-                      className="flex-1"
-                    />
-                    <Button type="submit" disabled={loading} className="bg-blue-600 hover:bg-blue-700">
-                      {loading ? "Searching..." : "Поиск"}
-                    </Button>
-                  </div>
-                  {patientId && !patient && searchAttempted && (
-                    <p className="text-sm text-amber-600 flex items-center space-x-1">
-                      <AlertCircle className="h-4 w-4" />
-                      <span>Try using one of the demo Patient IDs below</span>
-                    </p>
-                  )}
-                </div>
-                {patient && (
-                  <Button type="button" variant="outline" onClick={clearSearch} className="w-full">
-                    Search Another Patient
-                  </Button>
-                )}
-              </form>
-            </CardContent>
-          </Card>
-        </section>
+{/* --- Поиск пациента --- */}
+<section className="relative overflow-hidden mb-20 text-center rounded-3xl p-12 shadow-xl bg-gradient-to-br from-blue-100 via-white to-teal-50 border border-blue-100">
+  {/* SVG-волна */}
+  <div className="absolute inset-0 opacity-20 bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 320%22><path fill=%22%2300bfa6%22 fill-opacity=%220.3%22 d=%22M0,160L60,170.7C120,181,240,203,360,186.7C480,171,600,117,720,101.3C840,85,960,107,1080,144C1200,181,1320,235,1380,261.3L1440,288L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z%22></path></svg>')] bg-no-repeat bg-cover" />
 
-        {patient && (
-          <section className="mb-12">
-            <Card className="max-w-6xl mx-auto">
-              <CardHeader>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center space-x-4">
-                    <Avatar className="h-16 w-16 hidden md:flex">
-                      <AvatarFallback className="bg-blue-100 text-blue-600 text-lg">
-                        {patient.name
-                          .split(" ")
-                          .map((n) => n[0])
-                          .join("")}
-                      </AvatarFallback>
-                    </Avatar>
-                    <div>
-                      <CardTitle className="text-2xl">{patient.name}</CardTitle>
-                      <CardDescription className="text-lg">
-                        Patient ID: {patient.id} • {patient.age} years, {patient.gender}
-                      </CardDescription>
-                    </div>
-                  </div>
-                  <Badge className={`${getStatusColor(patient.status)} text-sm px-3 py-1`}>{patient.status}</Badge>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <Tabs defaultValue="overview" className="w-full">
-                  <TabsList className="grid w-full grid-cols-1 mb-6 md:grid-cols-3">
-                    <TabsTrigger value="overview">Overview</TabsTrigger>
-                    <TabsTrigger value="medications">Medications</TabsTrigger>
-                    <TabsTrigger value="contact">Contact Info</TabsTrigger>
-                  </TabsList>
+  <div className="relative z-10 max-w-2xl mx-auto bg-white/80 backdrop-blur-sm rounded-2xl p-10 shadow-md">
+    <CardHeader className="text-center mb-6">
+      <CardTitle className="flex items-center justify-center space-x-2">
+        <Search className="h-6 w-6 text-blue-600" />
+        <span className="text-2xl font-semibold text-gray-900">Доступ к порталу пациента</span>
+      </CardTitle>
+      <CardDescription className="text-base text-gray-700 mt-2">
+        Введите ID пациента, чтобы получить доступ к своим медицинским данным.
+      </CardDescription>
+    </CardHeader>
 
-                  <TabsContent value="overview" className="space-y-6 mt-6">
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                      <Card>
-                        <CardHeader className="pb-3">
-                          <CardTitle className="text-sm flex items-center">
-                            <Activity className="h-4 w-4 mr-2 text-green-600" />
-                            Current Condition
-                          </CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                          <p className="font-medium text-lg">{patient.condition || "Stable"}</p>
-                          <p className="text-sm text-gray-600 mt-1">Primary diagnosis</p>
-                        </CardContent>
-                      </Card>
+    <CardContent>
+      <form onSubmit={handlePatientSearch} className="space-y-6">
+        <div className="space-y-2">
+          <Label htmlFor="patientId" className="text-gray-800 font-medium">
+            ID Пациента
+          </Label>
+          <div className="flex space-x-2">
+            <Input
+              id="patientId"
+              placeholder="Например: pat_001"
+              value={patientId}
+              onChange={(e) => setPatientId(e.target.value)}
+              className="flex-1 border-gray-300 focus:border-blue-500 focus:ring-blue-200"
+            />
+            <Button
+              type="submit"
+              disabled={loading}
+              className="bg-blue-600 hover:bg-blue-700 text-white px-6"
+            >
+              {loading ? "Поиск..." : "Поиск"}
+            </Button>
+          </div>
+        </div>
+      </form>
+    </CardContent>
 
-                      <Card>
-                        <CardHeader className="pb-3">
-                          <CardTitle className="text-sm flex items-center">
-                            <Calendar className="h-4 w-4 mr-2 text-blue-600" />
-                            Last Visit
-                          </CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                          <p className="font-medium text-lg">
-                            {patient.lastVisit ? new Date(patient.lastVisit).toLocaleDateString() : "N/A"}
-                          </p>
-                          <p className="text-sm text-gray-600 mt-1">Most recent appointment</p>
-                        </CardContent>
-                      </Card>
+  </div>
+</section>
 
-                      <Card>
-                        <CardHeader className="pb-3">
-                          <CardTitle className="text-sm flex items-center">
-                            <Clock className="h-4 w-4 mr-2 text-purple-600" />
-                            Next Appointment
-                          </CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                          <p className="font-medium text-lg">
-                            {patient.nextAppointment
-                              ? new Date(patient.nextAppointment).toLocaleDateString()
-                              : "Not scheduled"}
-                          </p>
-                          <p className="text-sm text-gray-600 mt-1">Upcoming visit</p>
-                        </CardContent>
-                      </Card>
-                    </div>
 
-                    {patient.allergies.length > 0 && (
-                      <Card className="border-red-200 bg-red-50">
-                        <CardHeader className="pb-3">
-                          <CardTitle className="text-sm flex items-center text-red-700">
-                            <AlertCircle className="h-4 w-4 mr-2" />
-                            Allergies & Warnings
-                          </CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                          <div className="flex flex-wrap gap-2">
-                            {patient.allergies.map((allergy, index) => (
-                              <Badge
-                                key={index}
-                                variant="destructive"
-                                className="bg-red-100 text-red-800 border-red-300"
-                              >
-                                {allergy}
-                              </Badge>
-                            ))}
-                          </div>
-                        </CardContent>
-                      </Card>
-                    )}
-                  </TabsContent>
+{/* --- Контакты --- */}
+<section className="relative overflow-hidden mt-20 text-center rounded-3xl p-12 shadow-xl bg-gradient-to-br from-blue-100 via-white to-teal-50 border border-blue-100">
+  {/* SVG-волна на фоне */}
+  <div className="absolute inset-0 opacity-20 bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 320%22><path fill=%22%2300bfa6%22 fill-opacity=%220.3%22 d=%22M0,64L60,80C120,96,240,128,360,154.7C480,181,600,203,720,208C840,213,960,203,1080,197.3C1200,192,1320,192,1380,192L1440,192L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z%22></path></svg>')] bg-no-repeat bg-cover" />
 
-                  <TabsContent value="medications" className="space-y-4 mt-6">
-                    <Card>
-                      <CardHeader>
-                        <CardTitle className="flex items-center">
-                          <Pill className="h-5 w-5 mr-2 text-green-600" />
-                          Current Medications
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="space-y-3">
-                          {patient.medications && patient.medications.length > 0 ? (
-                            patient.medications.map((medication: any, index: number) => (
-                              <div key={index} className="p-4 bg-gray-50 rounded-lg border">
-                                <div className="flex items-center justify-between mb-2">
-                                  <h4 className="font-medium text-gray-900">{medication.name}</h4>
-                                  <Badge variant="outline">Активный</Badge>
-                                </div>
-                                <div className="grid grid-cols-1 md:grid-cols-3 gap-2 text-sm text-gray-600">
-                                  <div>
-                                    <span className="font-medium">Dosage:</span> {medication.dosage}
-                                  </div>
-                                  <div>
-                                    <span className="font-medium">Frequency:</span> {medication.frequency}
-                                  </div>
-                                  <div>
-                                    <span className="font-medium">Duration:</span> {medication.duration}
-                                  </div>
-                                </div>
-                                {medication.instructions && (
-                                  <p className="text-sm text-gray-600 mt-2 italic">{medication.instructions}</p>
-                                )}
-                              </div>
-                            ))
-                          ) : (
-                            <div className="text-center py-8 text-gray-500">
-                              <Pill className="h-12 w-12 mx-auto mb-2 text-gray-300" />
-                              <p>No current medications</p>
-                            </div>
-                          )}
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </TabsContent>
+  {/* Контент */}
+  <div className="relative z-10">
+    <h3 className="text-3xl font-extrabold text-gray-900 mb-4">
+      Свяжитесь с нами
+    </h3>
 
-                  <TabsContent value="contact" className="space-y-4 mt-6">
-                    <div className="grid grid-cols-1 gap-6">
-                      <Card>
-                        <CardHeader>
-                          <CardTitle className="flex items-center">
-                            <User className="h-5 w-5 mr-2 text-blue-600" />
-                            Personal Information
-                          </CardTitle>
-                        </CardHeader>
-                        <CardContent className="space-y-3">
-                          <div className="flex items-center">
-                            <Phone className="h-4 w-4 mr-3 text-gray-500" />
-                            <span>{patient.phone || "Not provided"}</span>
-                          </div>
-                          <div className="flex items-start">
-                            <MapPin className="h-4 w-4 mr-3 text-gray-500 mt-1" />
-                            <span>{patient.address || "Not provided"}</span>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    </div>
-                  </TabsContent>
-                </Tabs>
-              </CardContent>
-            </Card>
-          </section>
-        )}
+    <p className="text-gray-700 text-lg leading-relaxed max-w-3xl mx-auto mb-8">
+      📍 г. Кокшетау, ул. Абая Кунанбаева, 161а<br />
+      ☎️ <span className="font-semibold">+7 (7162) 76‒11‒11</span> — приёмная<br />
+      ☎️ <span className="font-semibold">+7 (7162) 29‒47‒70</span> — регистратура<br />
+      📧 <a href="mailto:kzhb.kokshetau@yandex.kz" className="text-blue-700 underline hover:text-blue-800">
+        kzhb.kokshetau@yandex.kz
+      </a>
+    </p>
 
+    <Link href="/login">
+      <Button className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 text-lg rounded-lg shadow-md transition-transform hover:scale-105">
+        Записаться на приём
+      </Button>
+    </Link>
+  </div>
+</section>
 
       </main>
     </div>
